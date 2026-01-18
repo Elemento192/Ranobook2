@@ -1,0 +1,965 @@
+{% extends "base.html" %}
+
+{% block title %}🔐 Вход в библиотеку 📚{% endblock %}
+
+{% block content %}
+<div class="fun-auth-container">
+    <!-- Веселый фон с пузырьками -->
+    <div class="fun-background">
+        {% for i in range(40) %}
+        <div class="bubble"></div>
+        {% endfor %}
+        {% for i in range(20) %}
+        <div class="floating-emoji">🔐</div>
+        {% endfor %}
+    </div>
+    
+    <!-- Основная форма входа -->
+    <div class="fun-auth-form">
+        <!-- Веселый баннер -->
+        <div class="fun-banner">
+            <div class="banner-emoji spin">📚</div>
+            <div class="banner-content">
+                <h1><span class="emoji-bounce">🔐</span> Вход в библиотеку <span class="emoji-bounce">🔐</span></h1>
+                <p class="banner-subtitle">Добро пожаловать в мир книг!</p>
+                <div class="banner-decoration">
+                    <span class="wiggle">✨</span>
+                    <span class="spin">🌟</span>
+                    <span class="bounce">🎯</span>
+                </div>
+            </div>
+            <div class="banner-emoji bounce">✨</div>
+        </div>
+        
+        <!-- Форма входа -->
+        <div class="form-fun-card">
+            <div class="form-header-fun">
+                <h2><span class="emoji spin">🔑</span> Вход в систему</h2>
+                <p class="form-description-fun">
+                    Войдите, чтобы получить доступ ко всем книгам и функциям!
+                </p>
+            </div>
+            
+            <form method="post" action="/login" class="fun-form" id="loginForm">
+                <div class="form-group-fun">
+                    <div class="input-label-fun">
+                        <span class="emoji wiggle">📧</span> Email
+                    </div>
+                    <div class="input-wrapper-fun">
+                        <div class="input-icon-fun bounce">
+                            <span>👤</span>
+                        </div>
+                        <input type="email" 
+                               id="email" 
+                               name="email" 
+                               required
+                               placeholder="ваш.email@библиотека.com"
+                               class="fun-input"
+                               onfocus="showInputHint('💡 Введите ваш email')">
+                        <div class="input-decoration-fun spin">✨</div>
+                    </div>
+                </div>
+                
+                <div class="form-group-fun">
+                    <div class="input-label-fun">
+                        <span class="emoji bounce">🔒</span> Пароль
+                    </div>
+                    <div class="input-wrapper-fun">
+                        <div class="input-icon-fun bounce">
+                            <span>🎯</span>
+                        </div>
+                        <input type="password" 
+                               id="password" 
+                               name="password" 
+                               required
+                               placeholder="Ваш пароль"
+                               class="fun-input"
+                               onfocus="showInputHint('🎯 Используйте надежный пароль')">
+                        <div class="input-decoration-fun wiggle">🌟</div>
+                    </div>
+                </div>
+                
+                <!-- Кнопка входа -->
+                <div class="form-actions-fun">
+                    <button type="submit" class="btn-fun-login" onclick="animateLoginButton(this)">
+                        <div class="btn-content-fun">
+                            <div class="btn-icon-fun spin">🚪</div>
+                            <div class="btn-text-fun">Войти в библиотеку</div>
+                        </div>
+                    </button>
+                    
+                    <!-- Альтернативные кнопки -->
+                    <div class="alternative-actions-fun">
+                        <a href="/" class="btn-fun-alt">
+                            <span class="emoji spin">🏠</span> На главную
+                        </a>
+                        <a href="/register" class="btn-fun-alt">
+                            <span class="emoji bounce">🎯</span> Регистрация
+                        </a>
+                    </div>
+                </div>
+            </form>
+            
+            <!-- Полезные советы -->
+            <div class="tips-fun">
+                <div class="tip-card-fun">
+                    <div class="tip-icon-fun bounce">💡</div>
+                    <div class="tip-content-fun">
+                        <h4><span class="emoji wiggle">📚</span> Полезный совет</h4>
+                        <p>Войдите, чтобы сохранять прогресс чтения и получать персонализированные рекомендации!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Тестовый доступ -->
+            <div class="test-access-fun">
+                <div class="test-header-fun">
+                    <span class="emoji spin">🎁</span> Тестовый доступ
+                </div>
+                <div class="test-details-fun">
+                    <p>Попробуйте библиотеку прямо сейчас:</p>
+                    <div class="account-info-fun">
+                        <div class="account-row">
+                            <span class="account-label">👑 Администратор:</span>
+                            <div class="account-data">
+                                <div><strong>Email:</strong> admin@library.com</div>
+                                <div><strong>Пароль:</strong> admin123</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Анимированные элементы -->
+        <div class="floating-elements">
+            <div class="floating-element spin">📖</div>
+            <div class="floating-element bounce">✨</div>
+            <div class="floating-element wiggle">🌟</div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Цветовая палитра */
+:root {
+    --fun-pink: #FF9FDF;
+    --fun-blue: #6ECBF5;
+    --fun-yellow: #FFD166;
+    --fun-green: #06D6A0;
+    --fun-purple: #A882DD;
+    --light-bg: #F7F9FC;
+}
+
+/* Анимации */
+.spin {
+    animation: spin 2s infinite linear;
+}
+
+.bounce {
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.wiggle {
+    animation: wiggle 1.5s infinite ease-in-out;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+/* Основной контейнер */
+.fun-auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f7ff 0%, #f0f8ff 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+/* Анимированный фон */
+.fun-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(110, 203, 245, 0.1);
+    animation: bubbleFloat 15s infinite linear;
+}
+
+@keyframes bubbleFloat {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+    }
+}
+
+.floating-emoji {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: emojiFloat 20s infinite linear;
+    opacity: 0.3;
+}
+
+@keyframes emojiFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Основная форма */
+.fun-auth-form {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    animation: formAppear 0.8s ease-out;
+}
+
+@keyframes formAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Баннер */
+.fun-banner {
+    background: linear-gradient(135deg, var(--fun-pink), var(--fun-blue));
+    border-radius: 25px 25px 0 0;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    border: 3px solid white;
+    box-shadow: 0 10px 30px rgba(110, 203, 245, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-emoji {
+    font-size: 2.5rem;
+}
+
+.banner-content h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.banner-subtitle {
+    color: white;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+.banner-decoration {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 1.2rem;
+}
+
+/* Карточка формы */
+.form-fun-card {
+    background: white;
+    border-radius: 0 0 25px 25px;
+    padding: 2.5rem;
+    border: 3px solid var(--fun-purple);
+    border-top: none;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.1);
+}
+
+.form-header-fun {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.form-header-fun h2 {
+    color: var(--fun-purple);
+    margin-bottom: 0.5rem;
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.form-description-fun {
+    color: var(--fun-purple);
+    font-size: 0.95rem;
+    opacity: 0.8;
+}
+
+/* Форма */
+.fun-form {
+    margin-bottom: 2rem;
+}
+
+.form-group-fun {
+    margin-bottom: 1.5rem;
+}
+
+.input-label-fun {
+    color: var(--fun-purple);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.input-wrapper-fun {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon-fun {
+    position: absolute;
+    left: 1rem;
+    color: var(--fun-blue);
+    font-size: 1.2rem;
+    z-index: 1;
+}
+
+.fun-input {
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    border: 2px solid var(--fun-blue);
+    border-radius: 15px;
+    background: white;
+    color: var(--fun-purple);
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.fun-input:focus {
+    outline: none;
+    border-color: var(--fun-pink);
+    box-shadow: 0 0 0 3px rgba(255, 159, 223, 0.2);
+    transform: translateY(-2px);
+}
+
+.fun-input::placeholder {
+    color: #ccc;
+}
+
+.input-decoration-fun {
+    position: absolute;
+    right: 1rem;
+    font-size: 1.2rem;
+    color: var(--fun-purple);
+}
+
+/* Кнопка входа */
+.form-actions-fun {
+    margin-top: 2.5rem;
+}
+
+.btn-fun-login {
+    width: 100%;
+    background: linear-gradient(135deg, var(--fun-green), var(--fun-blue));
+    color: white;
+    border: none;
+    padding: 1.2rem;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+}
+
+.btn-fun-login:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(6, 214, 160, 0.3);
+}
+
+.btn-content-fun {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-icon-fun {
+    font-size: 1.5rem;
+}
+
+/* Альтернативные кнопки */
+.alternative-actions-fun {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-fun-alt {
+    flex: 1;
+    text-align: center;
+    padding: 0.8rem 1.5rem;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-fun-alt:first-child {
+    background: linear-gradient(135deg, var(--fun-yellow), #FFC107);
+    color: var(--fun-purple);
+}
+
+.btn-fun-alt:last-child {
+    background: linear-gradient(135deg, var(--fun-purple), #A56CC1);
+    color: white;
+}
+
+.btn-fun-alt:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Советы */
+.tips-fun {
+    margin: 2rem 0;
+}
+
+.tip-card-fun {
+    background: rgba(255, 209, 102, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--fun-yellow);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.tip-icon-fun {
+    font-size: 2.5rem;
+    color: var(--fun-pink);
+}
+
+.tip-content-fun h4 {
+    color: var(--fun-purple);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.tip-content-fun p {
+    color: var(--fun-purple);
+    font-size: 0.95rem;
+    margin: 0;
+    opacity: 0.8;
+}
+
+/* Тестовый доступ */
+.test-access-fun {
+    background: rgba(110, 203, 245, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px dashed var(--fun-blue);
+    margin: 2rem 0;
+}
+
+.test-header-fun {
+    color: var(--fun-blue);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.test-details-fun p {
+    color: var(--fun-purple);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+}
+
+.account-info-fun {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    border: 1px solid var(--fun-blue);
+}
+
+.account-row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.account-label {
+    color: var(--fun-pink);
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.account-data {
+    color: var(--fun-purple);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.account-data div {
+    margin-bottom: 0.3rem;
+}
+
+.account-data strong {
+    color: var(--fun-blue);
+}
+
+/* Анимированные элементы */
+.floating-elements {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-element {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: elementFloat 15s infinite linear;
+    opacity: 0.5;
+}
+
+.floating-element:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 20s;
+}
+
+.floating-element:nth-child(2) {
+    left: 30%;
+    animation-delay: 5s;
+    animation-duration: 18s;
+}
+
+.floating-element:nth-child(3) {
+    left: 70%;
+    animation-delay: 10s;
+    animation-duration: 22s;
+}
+
+@keyframes elementFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.5;
+    }
+    90% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateY(-100px) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .fun-auth-container {
+        padding: 10px;
+    }
+    
+    .fun-banner {
+        padding: 1rem;
+        gap: 1rem;
+        flex-direction: column;
+    }
+    
+    .banner-content h1 {
+        font-size: 1.5rem;
+    }
+    
+    .form-fun-card {
+        padding: 1.5rem;
+    }
+    
+    .alternative-actions-fun {
+        flex-direction: column;
+    }
+    
+    .floating-element {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .fun-banner {
+        padding: 0.8rem;
+    }
+    
+    .banner-content h1 {
+        font-size: 1.3rem;
+    }
+    
+    .form-header-fun h2 {
+        font-size: 1.3rem;
+    }
+    
+    .form-fun-card {
+        padding: 1rem;
+    }
+    
+    .btn-fun-login {
+        padding: 1rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Инициализация фона
+    initBackground();
+    
+    // Эффекты для формы
+    initFormEffects();
+    
+    // Показать приветствие
+    showWelcomeMessage();
+});
+
+function initBackground() {
+    const bubbles = document.querySelectorAll('.bubble');
+    bubbles.forEach((bubble, index) => {
+        const size = Math.random() * 50 + 25;
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        bubble.style.left = Math.random() * 100 + '%';
+        bubble.style.animationDelay = Math.random() * 15 + 's';
+        bubble.style.background = getRandomGradient();
+    });
+}
+
+function getRandomGradient() {
+    const colors = [
+        'rgba(255, 159, 223, 0.1)',
+        'rgba(110, 203, 245, 0.1)',
+        'rgba(255, 209, 102, 0.1)',
+        'rgba(6, 214, 160, 0.1)'
+    ];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function initFormEffects() {
+    const inputs = document.querySelectorAll('.fun-input');
+    
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
+            createFocusEffect(this);
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+        });
+        
+        input.addEventListener('input', function() {
+            if (this.value.length > 0) {
+                this.style.borderColor = 'var(--fun-green)';
+            }
+        });
+    });
+}
+
+function createFocusEffect(element) {
+    const rect = element.getBoundingClientRect();
+    
+    for (let i = 0; i < 2; i++) {
+        setTimeout(() => {
+            const effect = document.createElement('div');
+            effect.innerHTML = '✨';
+            effect.style.position = 'fixed';
+            effect.style.left = (rect.left + 50) + 'px';
+            effect.style.top = rect.top + 'px';
+            effect.style.fontSize = '1rem';
+            effect.style.zIndex = '9999';
+            effect.style.animation = `focusEffect 1s forwards`;
+            effect.style.pointerEvents = 'none';
+            
+            document.body.appendChild(effect);
+            
+            setTimeout(() => effect.remove(), 1000);
+        }, i * 200);
+    }
+    
+    if (!document.querySelector('style[data-focus-effect]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-focus-effect', 'true');
+        style.textContent = `
+            @keyframes focusEffect {
+                0% { transform: translate(0, 0) scale(0); opacity: 0; }
+                50% { transform: translate(${Math.random() * 40 - 20}px, ${Math.random() * 40 - 20}px) scale(1); opacity: 1; }
+                100% { transform: translate(${Math.random() * 80 - 40}px, ${Math.random() * 80 - 40}px) scale(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function showInputHint(message) {
+    console.log('%c💡 ' + message, 'color: #6ECBF5; font-weight: bold;');
+}
+
+function animateLoginButton(button) {
+    button.style.transform = 'scale(0.95)';
+    setTimeout(() => {
+        button.style.transform = 'scale(1)';
+    }, 200);
+    
+    // Создаем эффект входа
+    createLoginEffect();
+}
+
+function createLoginEffect() {
+    const effect = document.createElement('div');
+    effect.innerHTML = '🚪';
+    effect.style.position = 'fixed';
+    effect.style.left = '50%';
+    effect.style.top = '50%';
+    effect.style.fontSize = '3rem';
+    effect.style.transform = 'translate(-50%, -50%) scale(0)';
+    effect.style.opacity = '0';
+    effect.style.zIndex = '9999';
+    effect.style.animation = 'loginEffect 0.6s forwards';
+    effect.style.pointerEvents = 'none';
+    
+    document.body.appendChild(effect);
+    
+    setTimeout(() => effect.remove(), 600);
+    
+    if (!document.querySelector('style[data-login-effect]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-login-effect', 'true');
+        style.textContent = `
+            @keyframes loginEffect {
+                0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+                50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
+                100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function showWelcomeMessage() {
+    setTimeout(() => {
+        console.log('%c🔐 Добро пожаловать в библиотеку! 📚', 
+            'font-size: 14px; background: linear-gradient(45deg, #FF9FDF, #6ECBF5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold;');
+    }, 1000);
+}
+
+// Проверка формы
+const loginForm = document.getElementById('loginForm');
+if (loginForm) {
+    loginForm.addEventListener('submit', function(e) {
+        const email = document.getElementById('email').value;
+        const password = document.getElementById('password').value;
+        
+        if (!email || !password) {
+            e.preventDefault();
+            showError('Пожалуйста, заполните все поля!');
+            return;
+        }
+        
+        showLoadingAnimation();
+    });
+}
+
+function showError(message) {
+    const errorDiv = document.createElement('div');
+    errorDiv.innerHTML = `
+        <div class="error-icon">❌</div>
+        <div class="error-message">${message}</div>
+    `;
+    
+    errorDiv.style.position = 'fixed';
+    errorDiv.style.top = '20px';
+    errorDiv.style.right = '20px';
+    errorDiv.style.background = 'linear-gradient(135deg, var(--fun-pink), #FF6B8B)';
+    errorDiv.style.color = 'white';
+    errorDiv.style.padding = '1rem 1.5rem';
+    errorDiv.style.borderRadius = '15px';
+    errorDiv.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
+    errorDiv.style.zIndex = '9999';
+    errorDiv.style.display = 'flex';
+    errorDiv.style.alignItems = 'center';
+    errorDiv.style.gap = '0.5rem';
+    errorDiv.style.animation = 'slideIn 0.5s ease-out';
+    
+    document.body.appendChild(errorDiv);
+    
+    setTimeout(() => {
+        errorDiv.style.animation = 'slideOut 0.5s ease-out forwards';
+        setTimeout(() => errorDiv.remove(), 500);
+    }, 3000);
+    
+    if (!document.querySelector('style[data-error-anim]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-error-anim', 'true');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function showLoadingAnimation() {
+    const loadingDiv = document.createElement('div');
+    loadingDiv.innerHTML = `
+        <div class="loading-emoji spin">⏳</div>
+        <div class="loading-text">Входим в библиотеку...</div>
+    `;
+    
+    loadingDiv.style.position = 'fixed';
+    loadingDiv.style.top = '50%';
+    loadingDiv.style.left = '50%';
+    loadingDiv.style.transform = 'translate(-50%, -50%)';
+    loadingDiv.style.background = 'linear-gradient(135deg, rgba(110, 203, 245, 0.9), rgba(168, 130, 221, 0.9))';
+    loadingDiv.style.color = 'white';
+    loadingDiv.style.padding = '2rem 3rem';
+    loadingDiv.style.borderRadius = '20px';
+    loadingDiv.style.border = '3px solid white';
+    loadingDiv.style.boxShadow = '0 10px 40px rgba(0,0,0,0.2)';
+    loadingDiv.style.zIndex = '9999';
+    loadingDiv.style.display = 'flex';
+    loadingDiv.style.flexDirection = 'column';
+    loadingDiv.style.alignItems = 'center';
+    loadingDiv.style.gap = '1rem';
+    loadingDiv.style.textAlign = 'center';
+    
+    document.body.appendChild(loadingDiv);
+    
+    // Автоматическое скрытие (в реальном приложении удалять после успешного входа)
+    setTimeout(() => {
+        if (loadingDiv.parentNode) {
+            loadingDiv.remove();
+        }
+    }, 1500);
+}
+
+// Веселые эффекты при наведении на кнопки
+document.querySelectorAll('.btn-fun-alt').forEach(button => {
+    button.addEventListener('mouseenter', function() {
+        createParticleEffect(this);
+    });
+});
+
+function createParticleEffect(element) {
+    const rect = element.getBoundingClientRect();
+    
+    for (let i = 0; i < 3; i++) {
+        const particle = document.createElement('div');
+        particle.innerHTML = '✨';
+        particle.style.position = 'fixed';
+        particle.style.left = rect.left + Math.random() * rect.width + 'px';
+        particle.style.top = rect.top + Math.random() * rect.height + 'px';
+        particle.style.fontSize = '0.8rem';
+        particle.style.zIndex = '1000';
+        particle.style.animation = 'particleFly 1s forwards';
+        particle.style.pointerEvents = 'none';
+        
+        document.body.appendChild(particle);
+        
+        setTimeout(() => particle.remove(), 1000);
+    }
+    
+    if (!document.querySelector('style[data-particle]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-particle', 'true');
+        style.textContent = `
+            @keyframes particleFly {
+                0% { transform: scale(0) rotate(0deg); opacity: 0; }
+                50% { transform: scale(1) rotate(180deg); opacity: 1; }
+                100% { transform: scale(0) rotate(360deg); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+</script>
+{% endblock %}

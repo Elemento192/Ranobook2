@@ -1,0 +1,2210 @@
+/* Основные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Веселые пастельные цвета */
+    --primary-pink: #ffb6c1;
+    --primary-blue: #a8d0e6;
+    --primary-green: #d0f4de;
+    --primary-yellow: #fff3b0;
+    --primary-purple: #e6ccff;
+    --primary-lavender: #e0bbff;
+    --text-dark: #5a5560;
+    --text-light: #9d8ca1;
+    --shadow-light: rgba(0, 0, 0, 0.08);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    /* Мягкий градиентный фон */
+    background: linear-gradient(135deg, #f9f7fe 0%, #f0edff 50%, #e6f7ff 100%);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Плавающие пузырьки на фоне */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    background-image: 
+        radial-gradient(circle at 20% 30%, var(--primary-pink) 0%, transparent 20%),
+        radial-gradient(circle at 80% 70%, var(--primary-blue) 0%, transparent 20%),
+        radial-gradient(circle at 40% 80%, var(--primary-green) 0%, transparent 15%),
+        radial-gradient(circle at 60% 20%, var(--primary-yellow) 0%, transparent 15%),
+        radial-gradient(circle at 90% 40%, var(--primary-purple) 0%, transparent 10%);
+    background-size: 400px 400px;
+    animation: floatBubbles 20s ease-in-out infinite alternate;
+    opacity: 0.15;
+    z-index: -1;
+}
+
+@keyframes floatBubbles {
+    0% {
+        background-position: 0px 0px, 100px 100px, 200px 200px, 300px 300px, 400px 400px;
+    }
+    100% {
+        background-position: 100px 100px, 200px 200px, 300px 300px, 400px 400px, 500px 500px;
+    }
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Навигация - веселая и игривая */
+.navbar {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    color: var(--text-dark);
+    padding: 1rem 0;
+    box-shadow: 0 4px 20px var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px dashed var(--primary-pink);
+    position: relative;
+}
+
+.navbar::after {
+    content: "📚✨";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(-50%) scale(1);
+    }
+    50% {
+        transform: translateY(-50%) scale(1.1);
+    }
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-dark);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(45deg, var(--primary-pink), var(--primary-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.logo::before {
+    content: "😊";
+}
+
+.logo::after {
+    content: "✨";
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    color: var(--text-dark);
+    text-decoration: none;
+    padding: 0.5rem 0.8rem;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-links a:hover {
+    background: var(--primary-pink);
+    color: white;
+    transform: translateY(-2px);
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary-blue);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    transform: translateX(0);
+}
+
+.username {
+    color: var(--primary-blue);
+    font-weight: 500;
+    padding: 0.3rem 0.8rem;
+    background: rgba(168, 208, 230, 0.2);
+    border-radius: 15px;
+    border: 1px dashed var(--primary-blue);
+}
+
+/* Игривая форма поиска */
+.search-form {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 25px;
+    padding: 0.3rem 1rem;
+    border: 2px solid var(--primary-pink);
+    box-shadow: 0 3px 10px var(--shadow-light);
+    transition: all 0.3s ease;
+}
+
+.search-form:hover {
+    transform: scale(1.02);
+    border-color: var(--primary-blue);
+}
+
+.search-form input {
+    background: transparent;
+    border: none;
+    color: var(--text-dark);
+    padding: 0.3rem;
+    width: 200px;
+    font-family: inherit;
+}
+
+.search-form input::placeholder {
+    color: var(--text-light);
+}
+
+.search-form input:focus {
+    outline: none;
+}
+
+.search-form button {
+    background: var(--primary-blue);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-form button:hover {
+    background: var(--primary-pink);
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* Основной контент */
+main {
+    padding: 2rem 0;
+    min-height: calc(100vh - 140px);
+}
+
+/* Герой-секция - игривая */
+.hero {
+    text-align: center;
+    padding: 3rem 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    margin-bottom: 2rem;
+    box-shadow: 0 8px 30px var(--shadow-light);
+    border: 3px solid var(--primary-pink);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, 
+        var(--primary-pink), 
+        var(--primary-blue), 
+        var(--primary-green), 
+        var(--primary-yellow));
+    animation: rainbowBorder 3s linear infinite;
+}
+
+@keyframes rainbowBorder {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+.hero h1 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-dark);
+    position: relative;
+    display: inline-block;
+}
+
+.hero h1::after {
+    content: "🌟";
+    position: absolute;
+    right: -35px;
+    top: 0;
+    animation: spin 4s infinite linear;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.hero p {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Особенности */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 3rem 0;
+}
+
+.feature {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px var(--shadow-light);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+    position: relative;
+}
+
+.feature::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, var(--primary-pink), var(--primary-blue));
+    border-radius: 22px;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-8px) scale(1.02);
+}
+
+.feature:hover::before {
+    opacity: 1;
+}
+
+.feature h3 {
+    margin: 1rem 0;
+    color: var(--primary-blue);
+}
+
+/* Быстрые ссылки */
+.quick-links {
+    margin: 2rem 0;
+}
+
+.quick-links h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-blue);
+    position: relative;
+    display: inline-block;
+}
+
+.quick-links h3::after {
+    content: "👉";
+    position: absolute;
+    right: -30px;
+    animation: pointRight 1s infinite alternate;
+}
+
+@keyframes pointRight {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(5px); }
+}
+
+.links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.link-card {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    text-decoration: none;
+    color: var(--text-dark);
+    box-shadow: 0 3px 15px var(--shadow-light);
+    transition: all 0.3s ease;
+    border: 2px solid var(--primary-green);
+}
+
+.link-card:hover {
+    transform: translateY(-5px) rotate(1deg);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    border-color: var(--primary-pink);
+    background: linear-gradient(135deg, white, #f8f9fa);
+}
+
+.link-card span:first-child {
+    font-size: 1.5rem;
+}
+
+/* Игривые кнопки */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    font-family: inherit;
+}
+
+.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.btn:active {
+    transform: translateY(-1px) scale(1.02);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-pink) 0%, #ff9aae 100%);
+    border: 2px solid white;
+    box-shadow: 0 4px 15px rgba(255, 182, 193, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #ff9aae 0%, var(--primary-pink) 100%);
+}
+
+.btn-secondary {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #8bc5e3 100%);
+    border: 2px solid white;
+    box-shadow: 0 4px 15px rgba(168, 208, 230, 0.3);
+}
+
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #8bc5e3 0%, var(--primary-blue) 100%);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ff9a9e 0%, #ff6b6b 100%);
+    border: 2px solid white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, var(--primary-green) 0%, #a8e6cf 100%);
+    border: 2px solid white;
+}
+
+.btn-small {
+    padding: 0.4rem 1rem;
+    font-size: 0.9rem;
+}
+
+/* Каталог книг */
+.books-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.books-header h1 {
+    color: var(--primary-blue);
+    position: relative;
+    display: inline-block;
+}
+
+.books-header h1::after {
+    content: "📖";
+    position: absolute;
+    right: -35px;
+    animation: bookFlip 2s infinite;
+}
+
+@keyframes bookFlip {
+    0%, 100% { transform: rotateY(0deg); }
+    50% { transform: rotateY(180deg); }
+}
+
+.search-results {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    margin: 1rem 0;
+    border: 2px dashed var(--primary-blue);
+    box-shadow: 0 3px 15px var(--shadow-light);
+}
+
+.search-results p {
+    margin: 0.3rem 0;
+    color: var(--text-light);
+}
+
+/* Веселые карточки книг */
+.books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+.book-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px var(--shadow-light);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex;
+    flex-direction: column;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.book-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, 
+        var(--primary-pink), 
+        var(--primary-blue), 
+        var(--primary-green));
+    opacity: 0.8;
+}
+
+.book-card:hover {
+    transform: translateY(-12px) rotate(2deg);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary-blue);
+}
+
+.book-card:hover .book-image {
+    transform: scale(1.05);
+}
+
+.book-image {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border: 3px solid var(--primary-pink);
+    position: relative;
+    transition: transform 0.5s ease;
+}
+
+.book-image::after {
+    content: "✨";
+    position: absolute;
+    top: -15px;
+    right: -15px;
+    background: var(--primary-yellow);
+    color: var(--text-dark);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    animation: twinkle 2s infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.7; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.book-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.book-info {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-blue);
+    line-height: 1.3;
+}
+
+.book-author, .book-genre, .book-year {
+    color: var(--text-light);
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.book-status {
+    margin: 0.8rem 0;
+}
+
+/* Забавные статусы */
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border: 1px solid;
+    color: white;
+    transition: transform 0.3s ease;
+}
+
+.status:hover {
+    transform: scale(1.05);
+}
+
+.status.read {
+    background: linear-gradient(135deg, var(--primary-green), #a8e6cf);
+    border-color: #a8e6cf;
+}
+
+.status.read::before {
+    content: "✅";
+}
+
+.status.reading {
+    background: linear-gradient(135deg, var(--primary-blue), #8bc5e3);
+    border-color: #8bc5e3;
+}
+
+.status.reading::before {
+    content: "📖";
+}
+
+.status.planned {
+    background: linear-gradient(135deg, var(--primary-yellow), #ffdc7a);
+    border-color: #ffdc7a;
+    color: var(--text-dark);
+}
+
+.status.planned::before {
+    content: "⏳";
+}
+
+.status.not-added {
+    background: linear-gradient(135deg, #e0e0e0, #bdbdbd);
+    border-color: #bdbdbd;
+}
+
+.status.not-added::before {
+    content: "📚";
+}
+
+.book-rating {
+    margin: 0.5rem 0;
+    color: var(--primary-yellow);
+}
+
+.star {
+    font-size: 1.2rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.star.filled {
+    color: var(--primary-yellow);
+    animation: starGlow 2s infinite alternate;
+}
+
+@keyframes starGlow {
+    0% { text-shadow: 0 0 5px rgba(255, 243, 176, 0.5); }
+    100% { text-shadow: 0 0 15px rgba(255, 243, 176, 0.8); }
+}
+
+.book-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Состояние пустого списка */
+.empty-state {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px var(--shadow-light);
+    border: 3px dashed var(--primary-pink);
+    position: relative;
+    overflow: hidden;
+}
+
+.empty-state::before {
+    content: "📚✨🌟";
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    font-size: 2rem;
+    opacity: 0.1;
+    animation: floatEmojis 10s linear infinite;
+}
+
+@keyframes floatEmojis {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-100px) rotate(360deg); }
+}
+
+.empty-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    color: var(--primary-blue);
+    animation: bounce 2s infinite;
+}
+
+.empty-state h2 {
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+}
+
+.empty-state p {
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+/* Детальная страница книги */
+.book-detail {
+    background: white;
+    border-radius: 25px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px var(--shadow-light);
+    border: 3px solid var(--primary-pink);
+    position: relative;
+    overflow: hidden;
+}
+
+.book-detail::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+        var(--primary-pink), 
+        var(--primary-blue), 
+        var(--primary-green));
+    border-radius: 27px;
+    z-index: -1;
+    opacity: 0.3;
+    animation: gradientFlow 3s ease infinite alternate;
+}
+
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    100% {
+        background-position: 100% 50%;
+    }
+}
+
+.breadcrumb {
+    margin-bottom: 2rem;
+}
+
+.breadcrumb a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-pink);
+}
+
+.book-detail-content {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+@media (max-width: 768px) {
+    .book-detail-content {
+        grid-template-columns: 1fr;
+    }
+}
+
+.book-cover {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 20px var(--shadow-light);
+    border: 3px solid var(--primary-blue);
+}
+
+.book-image-large {
+    max-width: 100%;
+    max-height: 600px;
+    width: auto;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+    border: 3px solid var(--primary-pink);
+    transition: transform 0.3s ease;
+}
+
+.book-image-large:hover {
+    transform: scale(1.02);
+}
+
+.book-info h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-blue);
+    position: relative;
+    display: inline-block;
+}
+
+.book-info h1::after {
+    content: "✨";
+    position: absolute;
+    right: -35px;
+    animation: sparkle 1s infinite alternate;
+}
+
+.book-author-large {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 1.5rem 0;
+}
+
+.meta-tag {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--primary-green);
+    transition: all 0.3s ease;
+}
+
+.meta-tag:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-pink);
+}
+
+.meta-tag.rating {
+    background: linear-gradient(135deg, var(--primary-yellow), #ffdc7a);
+    color: var(--text-dark);
+    border: 1px solid var(--primary-yellow);
+}
+
+.book-description, .book-notes {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background: rgba(248, 249, 250, 0.5);
+    border-radius: 15px;
+    border-left: 4px solid var(--primary-blue);
+}
+
+.book-description h3, .book-notes h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-blue);
+    position: relative;
+    display: inline-block;
+}
+
+.book-description h3::after, .book-notes h3::after {
+    content: "📝";
+    position: absolute;
+    right: -30px;
+}
+
+.book-dates {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+    padding: 1rem;
+    background: white;
+    border-radius: 10px;
+    border: 2px dashed var(--primary-green);
+}
+
+/* Формы действий пользователя */
+.user-actions {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    margin: 2rem 0;
+    border: 3px solid var(--primary-blue);
+    box-shadow: 0 5px 20px var(--shadow-light);
+}
+
+.user-actions h3 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-form, .add-comment {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1.5rem;
+    border: 2px solid var(--primary-pink);
+    box-shadow: 0 3px 15px var(--shadow-light);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-blue);
+}
+
+/* Веселые поля ввода */
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--primary-green);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-pink);
+    box-shadow: 0 0 0 3px rgba(255, 182, 193, 0.2);
+    transform: translateY(-2px);
+}
+
+.login-prompt {
+    background: linear-gradient(135deg, var(--primary-yellow), #ffdc7a);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin: 2rem 0;
+    color: var(--text-dark);
+    text-align: center;
+    border: 2px dashed var(--primary-yellow);
+}
+
+.login-prompt a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.login-prompt a:hover {
+    color: var(--primary-pink);
+}
+
+/* Комментарии */
+.comments-section {
+    margin-top: 3rem;
+}
+
+.comments-section h3 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.comments-section h3::after {
+    content: "💬";
+    position: absolute;
+    right: -30px;
+    animation: chatBubble 2s infinite;
+}
+
+@keyframes chatBubble {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.comment {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--primary-pink);
+    box-shadow: 0 3px 15px var(--shadow-light);
+    transition: transform 0.3s ease;
+    position: relative;
+}
+
+.comment:hover {
+    transform: translateX(5px);
+}
+
+.comment::before {
+    content: "💬";
+    position: absolute;
+    left: -25px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: white;
+    border-radius: 50%;
+    padding: 8px;
+    border: 2px solid var(--primary-green);
+    box-shadow: 0 2px 8px var(--shadow-light);
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.comment-user {
+    font-weight: 600;
+    color: var(--primary-blue);
+}
+
+.comment-rating {
+    color: var(--primary-yellow);
+    font-size: 1.1rem;
+}
+
+.comment-text {
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+
+.no-comments {
+    text-align: center;
+    padding: 3rem;
+    color: var(--text-light);
+    background: white;
+    border-radius: 15px;
+    border: 3px dashed var(--primary-blue);
+}
+
+/* Формы аутентификации */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+}
+
+.auth-form {
+    background: white;
+    padding: 3rem;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px var(--shadow-light);
+    width: 100%;
+    max-width: 500px;
+    border: 3px solid var(--primary-pink);
+    position: relative;
+    overflow: hidden;
+}
+
+.auth-form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, 
+        var(--primary-pink), 
+        var(--primary-blue), 
+        var(--primary-green));
+}
+
+.auth-form h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.auth-form h1::after {
+    content: "🔐";
+    position: absolute;
+    right: -35px;
+    animation: lockShake 2s infinite;
+}
+
+@keyframes lockShake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-10deg); }
+    75% { transform: rotate(10deg); }
+}
+
+.auth-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.auth-form .form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.auth-links {
+    margin-top: 2rem;
+    text-align: center;
+    color: var(--text-light);
+}
+
+.auth-links a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.auth-links a:hover {
+    color: var(--primary-pink);
+}
+
+.test-account {
+    background: rgba(168, 208, 230, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    border: 2px dashed var(--primary-blue);
+    color: var(--text-light);
+}
+
+/* Форма добавления книги */
+.form-container {
+    background: white;
+    padding: 3rem;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px var(--shadow-light);
+    max-width: 800px;
+    margin: 0 auto;
+    border: 3px solid var(--primary-pink);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, 
+        var(--primary-pink), 
+        var(--primary-blue), 
+        var(--primary-green));
+}
+
+.form-container h1 {
+    text-align: center;
+    margin-bottom: 2rem;
+    color: var(--primary-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.form-container h1::after {
+    content: "📝";
+    position: absolute;
+    right: -35px;
+    animation: writing 2s infinite;
+}
+
+@keyframes writing {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.file-hint {
+    display: block;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-top: 0.3rem;
+    line-height: 1.5;
+}
+
+.file-hint ul {
+    margin: 0.5rem 0;
+    padding-left: 1.5rem;
+}
+
+.file-hint li {
+    margin: 0.3rem 0;
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+/* Информация */
+.info {
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    margin-top: 2rem;
+    box-shadow: 0 5px 20px var(--shadow-light);
+    border: 3px solid var(--primary-blue);
+}
+
+.info h3 {
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.info h3::after {
+    content: "ℹ️";
+    position: absolute;
+    right: -30px;
+    animation: infoSpin 3s infinite linear;
+}
+
+@keyframes infoSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Счетчик книг */
+.info-box {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    margin: 1.5rem 0;
+    border: 3px dashed var(--primary-pink);
+    position: relative;
+}
+
+.info-box::before {
+    content: "📚";
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    font-size: 1.5rem;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    border: 2px solid var(--primary-blue);
+}
+
+.info-box::after {
+    content: "✨";
+    position: absolute;
+    bottom: -15px;
+    right: -15px;
+    font-size: 1.5rem;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    border: 2px solid var(--primary-green);
+}
+
+.info-box p {
+    margin: 0.5rem 0;
+    color: var(--text-dark);
+}
+
+.small-text {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    margin-top: 1rem !important;
+}
+
+.info-links {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px dashed var(--primary-green);
+}
+
+.info-links a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.info-links a:hover {
+    color: var(--primary-pink);
+    text-decoration: underline;
+}
+
+/* Игривый футер */
+footer {
+    background: linear-gradient(135deg, var(--primary-blue) 0%, #8bc5e3 100%);
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 3rem;
+    border-top: 3px solid var(--primary-pink);
+    position: relative;
+    overflow: hidden;
+}
+
+footer::before {
+    content: "📚✨🌟💬😊";
+    position: absolute;
+    top: -25px;
+    left: 0;
+    right: 0;
+    font-size: 1.5rem;
+    letter-spacing: 20px;
+    animation: floatFooter 5s infinite ease-in-out;
+    opacity: 0.3;
+}
+
+@keyframes floatFooter {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+footer a {
+    color: var(--primary-yellow);
+    text-decoration: none;
+    margin: 0 0.5rem;
+    transition: color 0.3s ease;
+}
+
+footer a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .navbar::after {
+        display: none;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        width: 100%;
+        text-align: center;
+    }
+    
+    .search-form {
+        width: 100%;
+        margin-top: 1rem;
+    }
+    
+    .search-form input {
+        width: 100%;
+    }
+    
+    .books-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .books-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .actions {
+        flex-direction: column;
+    }
+    
+    .links {
+        flex-direction: column;
+    }
+    
+    .form-actions {
+        flex-direction: column;
+    }
+    
+    .book-image-large {
+        max-height: 400px;
+    }
+    
+    h1::after, h2::after, h3::after {
+        display: none;
+    }
+}
+
+/* Предпросмотр изображений */
+.image-preview-container {
+    margin: 15px 0;
+    padding: 15px;
+    background: white;
+    border-radius: 15px;
+    border: 3px dashed var(--primary-green);
+    text-align: center;
+}
+
+.image-preview {
+    max-width: 200px;
+    max-height: 300px;
+    display: block;
+    margin: 0 auto 10px;
+    border-radius: 10px;
+    box-shadow: 0 3px 15px var(--shadow-light);
+    border: 3px solid var(--primary-pink);
+    transition: transform 0.3s ease;
+}
+
+.image-preview:hover {
+    transform: scale(1.05);
+}
+
+.image-info {
+    text-align: center;
+    font-size: 0.9em;
+    color: var(--text-light);
+}
+
+.image-info strong {
+    color: var(--primary-blue);
+}
+
+/* Веселые уведомления */
+.alert {
+    padding: 15px 20px;
+    border-radius: 15px;
+    margin: 15px 0;
+    border: 3px solid;
+    box-shadow: 0 3px 15px var(--shadow-light);
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.alert-success {
+    background: linear-gradient(135deg, var(--primary-green), #a8e6cf);
+    border-color: var(--primary-green);
+    color: var(--text-dark);
+}
+
+.alert-warning {
+    background: linear-gradient(135deg, var(--primary-yellow), #ffdc7a);
+    border-color: var(--primary-yellow);
+    color: var(--text-dark);
+}
+
+.alert-error {
+    background: linear-gradient(135deg, #ff9a9e, #ff6b6b);
+    border-color: #ff6b6b;
+    color: white;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+    from { 
+        opacity: 0; 
+        transform: translateY(10px); 
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0); 
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Соотношение 2:3 для обложек */
+.book-ratio-2-3 {
+    aspect-ratio: 2/3;
+    object-fit: cover;
+}
+
+/* Даты в пользовательской коллекции */
+.user-book-dates {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+    padding: 0.8rem;
+    background: rgba(248, 249, 250, 0.5);
+    border-radius: 10px;
+    border-left: 3px solid var(--primary-green);
+}
+
+.user-book-dates small {
+    display: block;
+    margin: 0.3rem 0;
+}
+
+.user-book-dates i {
+    margin-right: 0.5rem;
+    width: 16px;
+    text-align: center;
+}
+
+/* Веселый профиль пользователя */
+.profile-container {
+    background: white;
+    border-radius: 25px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px var(--shadow-light);
+    border: 3px solid var(--primary-pink);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-container::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, 
+        var(--primary-pink), 
+        var(--primary-blue), 
+        var(--primary-green));
+    border-radius: 27px;
+    z-index: -1;
+    opacity: 0.2;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 3px dashed var(--primary-blue);
+}
+
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 1rem;
+    }
+}
+
+.avatar {
+    background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+    color: white;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid white;
+    box-shadow: 0 5px 15px var(--shadow-light);
+    font-size: 2rem;
+    transition: transform 0.3s ease;
+}
+
+.avatar:hover {
+    transform: scale(1.1) rotate(10deg);
+}
+
+.user-details h2 {
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+
+.user-details p {
+    color: var(--text-light);
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-badge {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--primary-yellow), #ffdc7a);
+    color: var(--text-dark);
+    padding: 0.3rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-top: 0.5rem;
+    border: 2px solid var(--primary-yellow);
+    animation: badgePulse 2s infinite;
+}
+
+@keyframes badgePulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 243, 176, 0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(255, 243, 176, 0); }
+}
+
+/* Игривая статистика */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 5px 20px var(--shadow-light);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: var(--primary-blue);
+    transition: height 0.3s ease;
+}
+
+.stat-card:hover::before {
+    height: 100%;
+    opacity: 0.1;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--primary-blue);
+}
+
+.stat-card.read::before {
+    background: var(--primary-green);
+}
+
+.stat-card.reading::before {
+    background: var(--primary-blue);
+}
+
+.stat-card.planned::before {
+    background: var(--primary-yellow);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+.stat-card.read .stat-number {
+    color: var(--primary-green);
+}
+
+.stat-card.reading .stat-number {
+    color: var(--primary-blue);
+}
+
+.stat-card.planned .stat-number {
+    color: var(--text-dark);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--text-light);
+    position: relative;
+    z-index: 1;
+}
+
+/* Мои книги в профиле */
+.my-books {
+    margin-top: 2rem;
+}
+
+.my-books h3 {
+    color: var(--primary-blue);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+.my-books h3::after {
+    content: "📖";
+    position: absolute;
+    right: -30px;
+    animation: bookOpen 2s infinite;
+}
+
+@keyframes bookOpen {
+    0%, 100% { transform: rotateY(0deg); }
+    50% { transform: rotateY(180deg); }
+}
+
+/* Специальные стили для карточек книг в профиле */
+.profile-container .books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.profile-container .book-card {
+    background: white;
+    border: 2px solid var(--primary-green);
+    box-shadow: 0 3px 15px var(--shadow-light);
+}
+
+.profile-container .book-card.read {
+    border-left: 5px solid var(--primary-green);
+}
+
+.profile-container .book-card.reading {
+    border-left: 5px solid var(--primary-blue);
+}
+
+.profile-container .book-card.plan_to_read {
+    border-left: 5px solid var(--primary-yellow);
+}
+
+.profile-container .book-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px dashed var(--primary-green);
+}
+
+.profile-container .book-status {
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.profile-container .book-rating {
+    color: var(--primary-yellow);
+    font-size: 1rem;
+}
+
+.profile-container .book-title {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+}
+
+.profile-container .book-title a {
+    color: var(--primary-blue);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.profile-container .book-title a:hover {
+    color: var(--primary-pink);
+    text-decoration: underline;
+}
+
+.profile-container .book-author {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+}
+
+.profile-container .book-genre {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+}
+
+.profile-container .book-notes {
+    font-style: italic;
+    color: var(--text-dark);
+    font-size: 0.9rem;
+    margin: 0.8rem 0;
+    padding: 0.8rem;
+    background: rgba(248, 249, 250, 0.5);
+    border-radius: 10px;
+    border-left: 3px solid var(--primary-pink);
+}
+
+.profile-container .book-dates {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 0.8rem;
+}
+
+.profile-container .book-actions {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--primary-green);
+}
+
+/* Состояние пустого профиля */
+.profile-container .empty-state {
+    text-align: center;
+    padding: 3rem;
+    background: white;
+    border-radius: 20px;
+    border: 3px dashed var(--primary-blue);
+    box-shadow: 0 5px 20px var(--shadow-light);
+}
+
+.profile-container .empty-state i {
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+    font-size: 3rem;
+    opacity: 0.5;
+}
+
+.profile-container .empty-state h4 {
+    color: var(--primary-blue);
+    margin-bottom: 0.5rem;
+}
+
+.profile-container .empty-state p {
+    color: var(--text-light);
+    margin-bottom: 1.5rem;
+}
+
+/* Стили для мета-информации книги */
+.book-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.meta-tag {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    color: var(--text-light);
+    border: 1px solid var(--primary-green);
+    transition: all 0.3s ease;
+}
+
+.meta-tag:hover {
+    transform: translateY(-2px);
+    border-color: var(--primary-pink);
+}
+
+.meta-tag.status-read {
+    background: linear-gradient(135deg, var(--primary-green), #a8e6cf);
+    color: var(--text-dark);
+    border-color: var(--primary-green);
+}
+
+.meta-tag.status-reading {
+    background: linear-gradient(135deg, var(--primary-blue), #8bc5e3);
+    color: white;
+    border-color: var(--primary-blue);
+}
+
+.meta-tag.status-planned {
+    background: linear-gradient(135deg, var(--primary-yellow), #ffdc7a);
+    color: var(--text-dark);
+    border-color: var(--primary-yellow);
+}
+
+.meta-tag.rating {
+    background: linear-gradient(135deg, var(--primary-yellow), #ffdc7a);
+    color: var(--text-dark);
+    border-color: var(--primary-yellow);
+}
+
+/* Улучшенный поиск */
+.search-form {
+    position: relative;
+}
+
+.search-form input {
+    padding-right: 40px;
+    width: 250px;
+    transition: width 0.3s ease, border-color 0.3s ease;
+}
+
+.search-form input:focus {
+    width: 300px;
+    border-color: var(--primary-blue) !important;
+}
+
+.search-form button {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.search-form button:hover {
+    color: var(--primary-blue);
+}
+
+/* Тултипы */
+[title] {
+    position: relative;
+    cursor: help;
+}
+
+[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--primary-blue);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    z-index: 1000;
+    margin-bottom: 5px;
+    border: 2px solid var(--primary-pink);
+}
+
+[title]:hover::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 5px solid transparent;
+    border-top-color: var(--primary-blue);
+    margin-bottom: -5px;
+}
+
+/* Адаптивность для мобильных устройств */
+@media (max-width: 768px) {
+    .stats {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .stat-card {
+        padding: 1rem;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .profile-container .books-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .search-form input {
+        width: 200px;
+    }
+    
+    .search-form input:focus {
+        width: 200px;
+    }
+}
+
+@media (max-width: 480px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-number {
+        font-size: 1.8rem;
+    }
+    
+    .profile-container {
+        padding: 1rem;
+    }
+    
+    .book-actions {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .book-actions .btn-small {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Действия администратора */
+.admin-actions {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 20px;
+    margin-top: 2rem;
+    border-left: 5px solid var(--primary-yellow);
+    box-shadow: 0 3px 15px var(--shadow-light);
+}
+
+.admin-actions h4 {
+    color: var(--primary-blue);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Дополнительные стили для профиля */
+.profile-container .book-image {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid var(--primary-pink);
+    border-radius: 15px;
+}
+
+.profile-container .book-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.3s ease;
+}
+
+.profile-container .book-card:hover .book-image img {
+    transform: scale(1.1);
+}
+
+/* Цветовые акценты для статусов */
+.profile-container .book-card.read .book-header {
+    border-left-color: var(--primary-green);
+}
+
+.profile-container .book-card.reading .book-header {
+    border-left-color: var(--primary-blue);
+}
+
+.profile-container .book-card.plan_to_read .book-header {
+    border-left-color: var(--primary-yellow);
+}
+
+/* Улучшенные отступы */
+.profile-container .book-info {
+    padding: 1.2rem;
+}
+
+.profile-container .book-notes {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-left: 3px solid var(--primary-pink);
+    padding: 0.8rem;
+    border-radius: 10px;
+    margin: 0.8rem 0;
+}
+
+.profile-container .book-dates {
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.profile-container .book-dates small {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+/* Веселые заголовки */
+h1, h2, h3, h4 {
+    position: relative;
+    display: inline-block;
+}
+
+h1::after, h2::after, h3::after {
+    content: "✨";
+    position: absolute;
+    right: -30px;
+    animation: sparkle 1s infinite alternate;
+}
+
+/* Плавные переходы */
+* {
+    scroll-behavior: smooth;
+}
+
+/* Кастомный скроллбар */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+    border-radius: 10px;
+    border: 2px solid white;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, var(--primary-blue), var(--primary-pink));
+}

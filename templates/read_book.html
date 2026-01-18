@@ -1,0 +1,1706 @@
+{% extends "base.html" %}
+
+{% block title %}📚 Читать: {{ book.title }} - Веселая Библиотека 😄{% endblock %}
+
+{% block content %}
+<div class="read-book-fun">
+    <!-- Забавный заголовок -->
+    <div class="fun-reading-header">
+        <div class="bouncy-breadcrumb">
+            <a href="/book/{{ book.id }}" class="breadcrumb-link">
+                <i class="fas fa-arrow-left"></i> 😊 Назад к книге
+            </a>
+            <div class="breadcrumb-emojis">
+                <span class="bounce">📚</span>
+                <span class="bounce" style="animation-delay: 0.2s">✨</span>
+                <span class="bounce" style="animation-delay: 0.4s">🌟</span>
+            </div>
+        </div>
+        
+        <div class="fun-book-header">
+            <div class="book-cover-fun">
+                <img src="{% if book.image_filename %}/static/img/book_covers/{{ book.image_filename }}{% else %}/static/img/default_cover.jpg{% endif %}" 
+                     alt="{{ book.title }}"
+                     onerror="this.src='/static/img/default_cover.jpg'">
+                <div class="cover-badge">😄</div>
+            </div>
+            
+            <div class="book-header-details-fun">
+                <h1 class="fun-book-title">
+                    <span class="book-title-text">{{ book.title }}</span>
+                    <span class="title-emoji">📖</span>
+                </h1>
+                
+                <div class="book-meta-fun">
+                    <p class="book-author-fun">
+                        <i class="fas fa-user-pen"></i> ✍️ {{ book.author }}
+                    </p>
+                    
+                    {% if book.genre %}
+                    <p class="book-genre-fun">
+                        <i class="fas fa-tag"></i> 🏷️ {{ book.genre }}
+                    </p>
+                    {% endif %}
+                    
+                    {% if book.year %}
+                    <p class="book-year-fun">
+                        <i class="fas fa-calendar"></i> 📅 {{ book.year }} год
+                    </p>
+                    {% endif %}
+                </div>
+                
+                <div class="reading-cheer">
+                    <div class="cheer-icon">😊</div>
+                    <div class="cheer-text">
+                        <strong>Время для веселого чтения!</strong>
+                        <p>Устройтесь поудобнее и наслаждайтесь!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Веселые элементы управления -->
+    <div class="fun-controls-panel">
+        <div class="controls-title">
+            <i class="fas fa-magic"></i> 🎪 Панель управления
+        </div>
+        
+        <div class="fun-controls">
+            <button onclick="toggleNightMode()" class="btn-fun-control btn-fun-night">
+                <i class="fas fa-moon"></i> 🌙 Ночной режим
+            </button>
+            <button onclick="increaseFontSize()" class="btn-fun-control btn-fun-font-plus">
+                <i class="fas fa-text-height"></i> 🔠 Увеличить
+            </button>
+            <button onclick="decreaseFontSize()" class="btn-fun-control btn-fun-font-minus">
+                <i class="fas fa-text-width"></i> 🔡 Уменьшить
+            </button>
+            <button onclick="toggleBubbles()" class="btn-fun-control btn-fun-bubbles">
+                <i class="fas fa-bubbles"></i> 🫧 Пузырьки
+            </button>
+            <button onclick="printBook()" class="btn-fun-control btn-fun-print">
+                <i class="fas fa-print"></i> 🖨️ Печать
+            </button>
+            <button onclick="toggleMusic()" class="btn-fun-control btn-fun-music">
+                <i class="fas fa-music"></i> 🎵 Музыка
+            </button>
+        </div>
+    </div>
+    
+    <!-- Веселый контейнер для книги -->
+    <div class="fun-book-container">
+        <div class="book-sidebar-left">
+            <div class="sidebar-decor">
+                <div class="emoji-1">🐱</div>
+                <div class="emoji-2">🐶</div>
+                <div class="emoji-3">🐼</div>
+            </div>
+        </div>
+        
+        <div class="book-content-fun" id="bookContent">
+            {% if book.content %}
+                <div class="content-wrapper">
+                    {{ book.content|safe }}
+                </div>
+            {% else %}
+                <div class="no-content-fun">
+                    <div class="no-content-icon">🤷‍♂️</div>
+                    <h3>Контент пока не добавлен</h3>
+                    <p>Текст книги появится здесь скоро!</p>
+                    <p class="fun-hint">📚 А пока можете почитать другие книги!</p>
+                    
+                    {% if user and user.is_admin %}
+                    <a href="/book/{{ book.id }}/edit" class="btn-fun-edit">
+                        <i class="fas fa-edit"></i> ✏️ Добавить текст
+                    </a>
+                    {% endif %}
+                    
+                    <div class="suggested-books">
+                        <h4>🌟 Попробуйте почитать:</h4>
+                        <ul>
+                            <li>📖 Интересные романы</li>
+                            <li>🧩 Захватывающие детективы</li>
+                            <li>🌈 Увлекательные фэнтези</li>
+                        </ul>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+        
+        <div class="book-sidebar-right">
+            <div class="sidebar-decor">
+                <div class="emoji-4">🦄</div>
+                <div class="emoji-5">🌟</div>
+                <div class="emoji-6">🌈</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Веселый прогресс чтения -->
+    <div class="fun-progress">
+        <div class="progress-header">
+            <h3><i class="fas fa-chart-line"></i> 📊 Ваш прогресс</h3>
+            <p>Как далеко вы продвинулись?</p>
+        </div>
+        
+        <div class="fun-progress-bar">
+            <div class="progress-track">
+                <div class="progress-fill-fun" id="progressFill"></div>
+                <div class="progress-markers">
+                    <span class="marker" style="left: 25%">25%</span>
+                    <span class="marker" style="left: 50%">50%</span>
+                    <span class="marker" style="left: 75%">75%</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="progress-info-fun">
+            <div class="progress-stats">
+                <span id="progressText">Прогресс: <strong>0%</strong></span>
+                <span id="pagesRead">Страниц: <strong>0</strong></span>
+                <span id="timeRemaining">Осталось: <strong>--</strong></span>
+            </div>
+            
+            <div class="progress-actions">
+                <button onclick="markAsRead()" class="btn-fun-complete">
+                    <i class="fas fa-check-circle"></i> ✅ Завершить
+                </button>
+                <button onclick="takeBreak()" class="btn-fun-break">
+                    <i class="fas fa-mug-hot"></i> ☕ Перерыв
+                </button>
+            </div>
+        </div>
+        
+        <div class="reading-tips">
+            <div class="tip">
+                <i class="fas fa-lightbulb"></i>
+                <strong>Совет:</strong> Читайте с удовольствием, не торопитесь!
+            </div>
+        </div>
+    </div>
+    
+    <!-- Веселая навигация -->
+    <div class="fun-navigation">
+        <div class="nav-buttons">
+            <a href="/book/{{ book.id }}" class="btn-fun-back">
+                <i class="fas fa-book"></i> 📚 Назад к книге
+            </a>
+            
+            {% if user_book and user_book.read_status != "read" %}
+            <form method="post" action="/book/{{ book.id }}/update-status" class="fun-form">
+                <input type="hidden" name="read_status" value="read">
+                <button type="submit" class="btn-fun-finish">
+                    <i class="fas fa-flag-checkered"></i> 🏁 Завершить
+                </button>
+            </form>
+            {% endif %}
+            
+            <button onclick="shareBook()" class="btn-fun-share">
+                <i class="fas fa-share"></i> 📤 Поделиться
+            </button>
+        </div>
+        
+        <div class="fun-message">
+            <div class="message-icon">😊</div>
+            <div class="message-text">
+                <strong>Приятного чтения!</strong>
+                <p>Пусть каждая страница приносит радость!</p>
+            </div>
+            <div class="message-icon">📚</div>
+        </div>
+    </div>
+    
+    <!-- Музыкальный плеер (скрыт) -->
+    <div id="musicPlayer" class="fun-music-player">
+        <div class="player-content">
+            <div class="player-controls">
+                <button onclick="playPause()" class="player-btn">▶️</button>
+                <button onclick="changeTrack()" class="player-btn">⏭️</button>
+                <button onclick="toggleMusic()" class="player-btn">❌</button>
+            </div>
+            <div class="player-info">
+                <span class="track-name">🎵 Фоновая музыка</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Пузыри (скрыты) -->
+    <div id="bubbles" class="fun-bubbles"></div>
+</div>
+
+<style>
+/* Основные цвета и переменные */
+:root {
+    --fun-blue: #4d96ff;
+    --fun-pink: #ff6b9d;
+    --fun-yellow: #ffd166;
+    --fun-green: #06d6a0;
+    --fun-purple: #9d4edd;
+    --light-bg: #f8f9ff;
+    --soft-white: #ffffff;
+}
+
+.read-book-fun {
+    background: linear-gradient(135deg, #f8f9ff, #e6f0ff);
+    border-radius: 25px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(77, 150, 255, 0.1);
+    border: 4px solid var(--fun-blue);
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 2rem;
+    animation: gentlePulse 6s infinite alternate;
+}
+
+@keyframes gentlePulse {
+    0% { box-shadow: 0 10px 30px rgba(77, 150, 255, 0.1); }
+    100% { box-shadow: 0 10px 30px rgba(255, 107, 157, 0.1); }
+}
+
+/* Заголовок страницы */
+.fun-reading-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 3px dotted var(--fun-pink);
+    position: relative;
+}
+
+.bouncy-breadcrumb {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 0.8rem 1.2rem;
+    background: linear-gradient(135deg, rgba(77, 150, 255, 0.1), rgba(255, 107, 157, 0.1));
+    border-radius: 15px;
+    border: 2px solid var(--fun-yellow);
+}
+
+.breadcrumb-link {
+    color: var(--fun-purple) !important;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+}
+
+.breadcrumb-link:hover {
+    color: var(--fun-blue) !important;
+    transform: translateX(-5px);
+}
+
+.breadcrumb-emojis span {
+    font-size: 1.5rem;
+    margin-left: 0.5rem;
+    display: inline-block;
+}
+
+.bounce {
+    animation: bounce 2s infinite ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.fun-book-header {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.book-cover-fun {
+    width: 120px;
+    height: 180px;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 
+        0 10px 25px rgba(0,0,0,0.15),
+        0 5px 15px rgba(77, 150, 255, 0.2);
+    position: relative;
+    border: 3px solid var(--fun-pink);
+    flex-shrink: 0;
+    transition: transform 0.5s;
+}
+
+.book-cover-fun:hover {
+    transform: rotate(-2deg) scale(1.05);
+}
+
+.book-cover-fun img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cover-badge {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--fun-yellow);
+    color: var(--fun-purple);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+    animation: rotateEmoji 3s infinite linear;
+}
+
+@keyframes rotateEmoji {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.book-header-details-fun {
+    flex: 1;
+    min-width: 300px;
+}
+
+.fun-book-title {
+    color: var(--fun-purple);
+    font-size: 2rem;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.book-title-text {
+    background: linear-gradient(45deg, var(--fun-purple), var(--fun-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.title-emoji {
+    font-size: 2rem;
+    animation: wiggle 1s infinite alternate;
+}
+
+@keyframes wiggle {
+    from { transform: rotate(-10deg); }
+    to { transform: rotate(10deg); }
+}
+
+.book-meta-fun p {
+    color: var(--fun-blue);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.book-meta-fun i {
+    color: var(--fun-pink);
+    width: 20px;
+}
+
+.reading-cheer {
+    background: linear-gradient(135deg, rgba(255, 209, 102, 0.15), rgba(77, 150, 255, 0.15));
+    padding: 1rem;
+    border-radius: 12px;
+    margin-top: 1rem;
+    border: 2px solid var(--fun-yellow);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    animation: gentleBob 4s infinite ease-in-out;
+}
+
+@keyframes gentleBob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.cheer-icon {
+    font-size: 2.2rem;
+}
+
+.cheer-text strong {
+    color: var(--fun-purple);
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+.cheer-text p {
+    color: var(--fun-blue);
+    margin: 0;
+    font-size: 0.95rem;
+}
+
+/* Панель управления */
+.fun-controls-panel {
+    background: linear-gradient(135deg, var(--fun-blue), #2d75ff);
+    border-radius: 20px;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border: 3px solid var(--fun-yellow);
+    box-shadow: 0 8px 25px rgba(77, 150, 255, 0.2);
+}
+
+.controls-title {
+    color: white;
+    font-size: 1.3rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.fun-controls {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn-fun-control {
+    background: white;
+    color: var(--fun-blue);
+    border: 2px solid var(--fun-yellow);
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.btn-fun-control:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn-fun-night:hover { background: #5c6bc0; color: white; }
+.btn-fun-font-plus:hover { background: var(--fun-green); color: white; }
+.btn-fun-font-minus:hover { background: var(--fun-pink); color: white; }
+.btn-fun-bubbles:hover { background: #bbdefb; color: #1565c0; }
+.btn-fun-print:hover { background: #f5f5f5; color: #333; }
+.btn-fun-music:hover { background: var(--fun-purple); color: white; }
+
+/* Контейнер книги */
+.fun-book-container {
+    display: flex;
+    gap: 1rem;
+    margin: 2rem 0;
+    min-height: 500px;
+}
+
+.book-sidebar-left,
+.book-sidebar-right {
+    width: 60px;
+    flex-shrink: 0;
+}
+
+.sidebar-decor {
+    position: sticky;
+    top: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.sidebar-decor div {
+    font-size: 2.2rem;
+    animation: floatEmoji 4s infinite ease-in-out;
+}
+
+.emoji-1 { animation-delay: 0s; }
+.emoji-2 { animation-delay: 1s; }
+.emoji-3 { animation-delay: 2s; }
+.emoji-4 { animation-delay: 0.5s; }
+.emoji-5 { animation-delay: 1.5s; }
+.emoji-6 { animation-delay: 2.5s; }
+
+@keyframes floatEmoji {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+.book-content-fun {
+    flex: 1;
+    background: white;
+    border-radius: 18px;
+    padding: 2.5rem;
+    box-shadow: 
+        inset 0 0 20px rgba(77, 150, 255, 0.1),
+        0 5px 15px rgba(0,0,0,0.08);
+    border: 2px solid var(--fun-yellow);
+    position: relative;
+    overflow: auto;
+    max-height: 700px;
+}
+
+/* Стили для текста книги */
+.content-wrapper {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #333;
+    max-width: 800px;
+    margin: 0 auto;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.content-wrapper p {
+    margin-bottom: 1.5rem;
+    text-align: justify;
+    font-size: 1.05em;
+}
+
+.content-wrapper h1 {
+    color: var(--fun-purple);
+    margin: 2rem 0 1rem 0;
+    border-bottom: 3px solid var(--fun-yellow);
+    padding-bottom: 0.5rem;
+    font-size: 2em;
+}
+
+.content-wrapper h2 {
+    color: var(--fun-blue);
+    margin: 1.5rem 0 1rem 0;
+    border-left: 4px solid var(--fun-pink);
+    padding-left: 1rem;
+    font-size: 1.6em;
+}
+
+.content-wrapper h3 {
+    color: var(--fun-green);
+    margin: 1rem 0;
+    font-size: 1.3em;
+}
+
+.content-wrapper blockquote {
+    border-left: 4px solid var(--fun-blue);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    font-style: italic;
+    color: var(--fun-blue);
+    background: rgba(77, 150, 255, 0.05);
+    border-radius: 0 10px 10px 0;
+}
+
+.content-wrapper img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin: 1rem 0;
+    border: 2px solid var(--fun-yellow);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* Ночной режим */
+.night-mode-fun {
+    background: #2c3e50 !important;
+    color: #ecf0f1 !important;
+}
+
+.night-mode-fun .content-wrapper {
+    color: #ecf0f1 !important;
+}
+
+.night-mode-fun .content-wrapper h1 {
+    color: #9b59b6 !important;
+}
+
+.night-mode-fun .content-wrapper h2 {
+    color: #3498db !important;
+}
+
+.night-mode-fun .content-wrapper blockquote {
+    color: #1abc9c !important;
+    background: rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Содержание отсутствует */
+.no-content-fun {
+    text-align: center;
+    padding: 4rem 2rem;
+    color: var(--fun-blue);
+}
+
+.no-content-icon {
+    font-size: 4rem;
+    margin-bottom: 1.5rem;
+    animation: shrug 3s infinite ease-in-out;
+}
+
+@keyframes shrug {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    25% { transform: translateY(-10px) rotate(-10deg); }
+    75% { transform: translateY(-10px) rotate(10deg); }
+}
+
+.no-content-fun h3 {
+    color: var(--fun-purple);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.fun-hint {
+    color: var(--fun-yellow);
+    font-style: italic;
+    margin: 1rem 0;
+}
+
+.btn-fun-edit {
+    background: linear-gradient(135deg, var(--fun-pink), #ff4081);
+    color: white !important;
+    border: 3px solid var(--fun-yellow) !important;
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    text-decoration: none;
+    display: inline-block;
+    margin: 1rem 0;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-fun-edit:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(255, 107, 157, 0.3);
+}
+
+.suggested-books {
+    background: rgba(255, 209, 102, 0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin-top: 2rem;
+    border: 2px dashed var(--fun-yellow);
+}
+
+.suggested-books h4 {
+    color: var(--fun-purple);
+    margin-bottom: 1rem;
+}
+
+.suggested-books ul {
+    list-style: none;
+    padding-left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.suggested-books li {
+    color: var(--fun-blue);
+    padding: 0.7rem 1rem;
+    background: white;
+    border-radius: 10px;
+    border-left: 5px solid var(--fun-green);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.3s;
+}
+
+.suggested-books li:hover {
+    transform: translateX(5px);
+    background: var(--light-bg);
+}
+
+/* Прогресс чтения */
+.fun-progress {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 249, 255, 0.9));
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 3px solid var(--fun-green);
+    box-shadow: 0 8px 25px rgba(6, 214, 160, 0.1);
+}
+
+.progress-header {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.progress-header h3 {
+    color: var(--fun-purple);
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.progress-header p {
+    color: var(--fun-blue);
+    margin: 0;
+}
+
+.fun-progress-bar {
+    margin: 2rem 0;
+}
+
+.progress-track {
+    height: 14px;
+    background: linear-gradient(135deg, #f0f4ff, #e3ebff);
+    border-radius: 7px;
+    overflow: hidden;
+    border: 2px solid var(--fun-yellow);
+    position: relative;
+}
+
+.progress-fill-fun {
+    height: 100%;
+    background: linear-gradient(90deg, var(--fun-pink), var(--fun-blue), var(--fun-green));
+    width: 0%;
+    transition: width 0.5s ease;
+    border-radius: 7px;
+    position: relative;
+}
+
+.progress-fill-fun::after {
+    content: "🚀";
+    position: absolute;
+    right: -18px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.3rem;
+    animation: rocketFloat 2s infinite ease-in-out;
+}
+
+@keyframes rocketFloat {
+    0%, 100% { transform: translateY(-50%) translateX(0); }
+    50% { transform: translateY(-50%) translateX(5px); }
+}
+
+.progress-markers {
+    position: absolute;
+    top: -25px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+}
+
+.marker {
+    position: absolute;
+    color: var(--fun-blue);
+    font-size: 0.9rem;
+    font-weight: 600;
+    transform: translateX(-50%);
+}
+
+.progress-info-fun {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.progress-stats {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.progress-stats span {
+    color: var(--fun-purple);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.progress-stats strong {
+    color: var(--fun-blue);
+    font-size: 1.2rem;
+}
+
+.progress-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-fun-complete {
+    background: linear-gradient(135deg, var(--fun-green), #06c494);
+    color: white !important;
+    border: 2px solid var(--fun-yellow) !important;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-fun-complete:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(6, 214, 160, 0.3);
+}
+
+.btn-fun-break {
+    background: linear-gradient(135deg, var(--fun-yellow), #ffc233);
+    color: var(--fun-purple) !important;
+    border: 2px solid white !important;
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-fun-break:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(255, 209, 102, 0.3);
+}
+
+.reading-tips {
+    margin-top: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 2px dotted var(--fun-yellow);
+}
+
+.tip {
+    background: rgba(77, 150, 255, 0.08);
+    padding: 1rem;
+    border-radius: 12px;
+    color: var(--fun-blue);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 500;
+}
+
+.tip i {
+    color: var(--fun-pink);
+}
+
+/* Навигация */
+.fun-navigation {
+    background: linear-gradient(135deg, var(--fun-purple), #8a2be2);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-top: 2rem;
+    border: 3px solid var(--fun-yellow);
+    color: white;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 1.5rem;
+}
+
+.btn-fun-back {
+    background: white;
+    color: var(--fun-purple) !important;
+    border: 3px solid var(--fun-yellow) !important;
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-fun-back:hover {
+    background: var(--fun-yellow);
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.fun-form {
+    display: inline;
+}
+
+.btn-fun-finish {
+    background: linear-gradient(135deg, var(--fun-green), #06c494);
+    color: white !important;
+    border: 3px solid var(--fun-yellow) !important;
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-fun-finish:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.btn-fun-share {
+    background: linear-gradient(135deg, var(--fun-blue), #2d75ff);
+    color: white !important;
+    border: 3px solid var(--fun-yellow) !important;
+    padding: 1rem 2rem;
+    border-radius: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-fun-share:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.fun-message {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    padding: 1.2rem;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 15px;
+    border: 2px solid var(--fun-yellow);
+}
+
+.message-icon {
+    font-size: 2rem;
+    animation: happyJump 2s infinite;
+}
+
+@keyframes happyJump {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-8px) scale(1.1); }
+}
+
+.message-text {
+    text-align: center;
+    flex: 1;
+}
+
+.message-text strong {
+    display: block;
+    font-size: 1.2rem;
+    margin-bottom: 0.3rem;
+}
+
+.message-text p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.95rem;
+}
+
+/* Музыкальный плеер */
+.fun-music-player {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    width: 250px;
+    background: linear-gradient(135deg, var(--fun-blue), var(--fun-purple));
+    border-radius: 15px;
+    padding: 1rem;
+    border: 3px solid var(--fun-yellow);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    z-index: 1000;
+    display: none;
+    animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(-100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+.player-content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.player-controls {
+    display: flex;
+    gap: 0.5rem;
+    justify-content: center;
+}
+
+.player-btn {
+    background: white;
+    border: 2px solid var(--fun-yellow);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.player-btn:hover {
+    transform: scale(1.1);
+    background: var(--fun-yellow);
+}
+
+.player-info {
+    text-align: center;
+    color: white;
+    font-weight: 600;
+}
+
+.track-name {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Пузыри */
+.fun-bubbles {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 9999;
+    display: none;
+}
+
+.bubble-item {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: bubbleUp linear infinite;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    user-select: none;
+}
+
+@keyframes bubbleUp {
+    to { 
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Конфетти для праздников */
+.confetti-item {
+    position: fixed;
+    font-size: 1.2rem;
+    animation: confettiFall linear forwards;
+    z-index: 10000;
+    pointer-events: none;
+}
+
+@keyframes confettiFall {
+    to { 
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .fun-book-container {
+        flex-direction: column;
+    }
+    
+    .book-sidebar-left,
+    .book-sidebar-right {
+        width: 100%;
+        height: 60px;
+    }
+    
+    .sidebar-decor {
+        flex-direction: row;
+        justify-content: center;
+        top: 0;
+        gap: 3rem;
+    }
+    
+    .book-content-fun {
+        max-height: none;
+    }
+}
+
+@media (max-width: 768px) {
+    .read-book-fun {
+        padding: 1.5rem;
+    }
+    
+    .fun-book-header {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+    
+    .book-cover-fun {
+        width: 140px;
+        height: 210px;
+    }
+    
+    .fun-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .btn-fun-control {
+        width: 100%;
+        max-width: 280px;
+        justify-content: center;
+    }
+    
+    .book-content-fun {
+        padding: 1.8rem;
+    }
+    
+    .content-wrapper {
+        font-size: 1rem;
+    }
+    
+    .progress-info-fun {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .nav-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .fun-music-player {
+        width: 220px;
+        left: 10px;
+        bottom: 10px;
+    }
+    
+    .fun-message {
+        flex-direction: column;
+        text-align: center;
+        gap: 0.8rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .fun-book-title {
+        font-size: 1.6rem;
+    }
+    
+    .book-meta-fun p {
+        font-size: 1rem;
+    }
+    
+    .content-wrapper {
+        font-size: 0.95rem;
+    }
+    
+    .content-wrapper h1 {
+        font-size: 1.7em;
+    }
+    
+    .content-wrapper h2 {
+        font-size: 1.4em;
+    }
+    
+    .progress-stats {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+    }
+    
+    .fun-music-player {
+        width: 90%;
+        left: 5%;
+        bottom: 10px;
+    }
+}
+
+/* Веселые эффекты */
+.happy-effect {
+    animation: happyEffect 0.5s ease-out;
+}
+
+@keyframes happyEffect {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Эффект завершения */
+.completion-party {
+    animation: partyTime 1s ease-in-out;
+}
+
+@keyframes partyTime {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05) rotate(3deg); }
+}
+</style>
+
+<script>
+// Переменные для управления чтением
+let fontSize = 100;
+let nightMode = false;
+let bubblesActive = false;
+let musicActive = false;
+let currentTrack = 0;
+let audio = null;
+let bubbles = [];
+
+// Веселые функции
+function toggleNightMode() {
+    nightMode = !nightMode;
+    const content = document.getElementById('bookContent');
+    
+    if (nightMode) {
+        content.classList.add('night-mode-fun');
+        document.querySelector('.read-book-fun').style.background = 
+            'linear-gradient(135deg, #2c3e50, #34495e)';
+        createEffect('🌙');
+        console.log('🌙 Ночной режим включен');
+    } else {
+        content.classList.remove('night-mode-fun');
+        document.querySelector('.read-book-fun').style.background = 
+            'linear-gradient(135deg, #f8f9ff, #e6f0ff)';
+        createEffect('☀️');
+        console.log('☀️ Ночной режим выключен');
+    }
+}
+
+function increaseFontSize() {
+    if (fontSize < 200) {
+        fontSize += 10;
+        document.querySelector('.content-wrapper').style.fontSize = fontSize + '%';
+        createEffect('🔠');
+        createBounce('.btn-fun-font-plus');
+    }
+}
+
+function decreaseFontSize() {
+    if (fontSize > 70) {
+        fontSize -= 10;
+        document.querySelector('.content-wrapper').style.fontSize = fontSize + '%';
+        createEffect('🔡');
+        createBounce('.btn-fun-font-minus');
+    }
+}
+
+function toggleBubbles() {
+    bubblesActive = !bubblesActive;
+    const bubblesContainer = document.getElementById('bubbles');
+    const btn = document.querySelector('.btn-fun-bubbles');
+    
+    if (bubblesActive) {
+        bubblesContainer.style.display = 'block';
+        btn.innerHTML = '<i class="fas fa-bubbles"></i> 🫧 Выключить пузыри';
+        startBubbles();
+        console.log('🫧 Пузыри включены');
+    } else {
+        bubblesContainer.style.display = 'none';
+        btn.innerHTML = '<i class="fas fa-bubbles"></i> 🫧 Пузыри';
+        stopBubbles();
+        console.log('🫧 Пузыри выключены');
+    }
+}
+
+function toggleMusic() {
+    musicActive = !musicActive;
+    const player = document.getElementById('musicPlayer');
+    const btn = document.querySelector('.btn-fun-music');
+    
+    if (musicActive) {
+        player.style.display = 'block';
+        btn.innerHTML = '<i class="fas fa-music"></i> 🎵 Выключить музыку';
+        playMusic();
+        console.log('🎵 Музыка включена');
+    } else {
+        player.style.display = 'none';
+        btn.innerHTML = '<i class="fas fa-music"></i> 🎵 Музыка';
+        stopMusic();
+        console.log('🎵 Музыка выключена');
+    }
+}
+
+function printBook() {
+    console.log('🖨️ Печать книги...');
+    createEffect('🖨️');
+    setTimeout(() => window.print(), 500);
+}
+
+function shareBook() {
+    createEffect('📤');
+    
+    if (navigator.share) {
+        navigator.share({
+            title: '{{ book.title }} - Веселая Библиотека',
+            text: 'Я читаю "{{ book.title }}"! Присоединяйтесь! 📚😊',
+            url: window.location.href,
+        })
+        .then(() => console.log('📤 Успешный шаринг'))
+        .catch(error => console.log('Ошибка шаринга:', error));
+    } else {
+        navigator.clipboard.writeText(window.location.href)
+            .then(() => {
+                showMessage('Ссылка скопирована! 😊');
+                console.log('📋 Ссылка скопирована');
+            })
+            .catch(err => {
+                console.error('Ошибка копирования:', err);
+                prompt('Скопируйте эту ссылку:', window.location.href);
+            });
+    }
+}
+
+function markAsRead() {
+    const progress = getReadingProgress();
+    if (progress >= 90) {
+        if (confirm('🎉 Завершить чтение этой книги?')) {
+            celebrateCompletion();
+            setTimeout(() => {
+                window.location.href = `/book/{{ book.id }}/update-status?read_status=read`;
+            }, 2000);
+        }
+    } else {
+        showMessage(`📖 Рекомендуем дочитать до конца! Сейчас прочитано ${Math.round(progress)}%`);
+    }
+}
+
+function takeBreak() {
+    showMessage('☕ Отличная идея! Сделайте перерыв на 5 минут!');
+    console.log('☕ Перерыв активирован');
+    
+    // Создаем анимацию перерыва
+    createBreakAnimation();
+}
+
+function playPause() {
+    if (audio && !audio.paused) {
+        audio.pause();
+        document.querySelector('.player-btn').innerHTML = '▶️';
+    } else {
+        playMusic();
+    }
+}
+
+function changeTrack() {
+    currentTrack = (currentTrack + 1) % 3;
+    playMusic();
+    createEffect(['🎵', '🎶', '🎼'][currentTrack]);
+}
+
+function playMusic() {
+    // В реальном приложении здесь был бы реальный аудиофайл
+    console.log('🎵 Играет фоновый трек ' + (currentTrack + 1));
+    document.querySelector('.track-name').textContent = 
+        ['🎵 Расслабляющая музыка', '🎶 Веселые мелодии', '🎼 Классика для чтения'][currentTrack];
+    document.querySelector('.player-btn').innerHTML = '⏸️';
+}
+
+function stopMusic() {
+    if (audio) {
+        audio.pause();
+        audio = null;
+    }
+    console.log('🎵 Музыка остановлена');
+}
+
+function startBubbles() {
+    const container = document.getElementById('bubbles');
+    
+    function createBubble() {
+        if (!bubblesActive) return;
+        
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble-item';
+        bubble.innerHTML = ['🫧', '🔵', '🟡', '🟢', '🟣'][Math.floor(Math.random() * 5)];
+        bubble.style.left = Math.random() * 100 + 'vw';
+        bubble.style.fontSize = Math.random() * 20 + 15 + 'px';
+        bubble.style.opacity = Math.random() * 0.7 + 0.3;
+        bubble.style.animationDuration = Math.random() * 8 + 6 + 's';
+        bubble.style.animationDelay = Math.random() * 2 + 's';
+        
+        container.appendChild(bubble);
+        bubbles.push(bubble);
+        
+        // Удаляем пузырь после завершения анимации
+        setTimeout(() => {
+            if (bubble.parentNode) {
+                bubble.remove();
+                bubbles = bubbles.filter(b => b !== bubble);
+            }
+        }, 15000);
+    }
+    
+    // Создаем пузыри
+    const bubbleInterval = setInterval(createBubble, 300);
+    window.bubbleInterval = bubbleInterval;
+    
+    // Останавливаем на мобильных для производительности
+    if (/Mobi|Android/i.test(navigator.userAgent)) {
+        clearInterval(bubbleInterval);
+        setInterval(createBubble, 600);
+    }
+}
+
+function stopBubbles() {
+    if (window.bubbleInterval) {
+        clearInterval(window.bubbleInterval);
+    }
+    bubbles.forEach(bubble => {
+        if (bubble.parentNode) {
+            bubble.remove();
+        }
+    });
+    bubbles = [];
+}
+
+function createEffect(emoji) {
+    const effect = document.createElement('div');
+    effect.className = 'happy-effect';
+    effect.innerHTML = emoji;
+    effect.style.position = 'fixed';
+    effect.style.top = '100px';
+    effect.style.right = '50px';
+    effect.style.fontSize = '2.5rem';
+    effect.style.zIndex = '10000';
+    effect.style.animation = 'happyEffect 0.5s forwards';
+    
+    document.body.appendChild(effect);
+    
+    setTimeout(() => {
+        effect.style.opacity = '0';
+        effect.style.transform = 'translateY(-50px)';
+        setTimeout(() => effect.remove(), 500);
+    }, 1000);
+}
+
+function createBounce(selector) {
+    const element = document.querySelector(selector);
+    if (element) {
+        element.classList.add('happy-effect');
+        setTimeout(() => element.classList.remove('happy-effect'), 500);
+    }
+}
+
+function createBreakAnimation() {
+    const breakEl = document.createElement('div');
+    breakEl.className = 'completion-party';
+    breakEl.innerHTML = '☕✨';
+    breakEl.style.position = 'fixed';
+    breakEl.style.top = '50%';
+    breakEl.style.left = '50%';
+    breakEl.style.transform = 'translate(-50%, -50%)';
+    breakEl.style.fontSize = '4rem';
+    breakEl.style.zIndex = '10000';
+    breakEl.style.animation = 'partyTime 1s ease-in-out';
+    
+    document.body.appendChild(breakEl);
+    
+    setTimeout(() => {
+        breakEl.style.opacity = '0';
+        setTimeout(() => breakEl.remove(), 500);
+    }, 1000);
+}
+
+function showMessage(text) {
+    // Создаем временное сообщение
+    const message = document.createElement('div');
+    message.textContent = text;
+    message.style.position = 'fixed';
+    message.style.top = '20px';
+    message.style.left = '50%';
+    message.style.transform = 'translateX(-50%)';
+    message.style.background = 'linear-gradient(135deg, var(--fun-blue), var(--fun-purple))';
+    message.style.color = 'white';
+    message.style.padding = '1rem 2rem';
+    message.style.borderRadius = '15px';
+    message.style.border = '2px solid var(--fun-yellow)';
+    message.style.zIndex = '10001';
+    message.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
+    message.style.fontWeight = '600';
+    
+    document.body.appendChild(message);
+    
+    setTimeout(() => {
+        message.style.opacity = '0';
+        message.style.transform = 'translateX(-50%) translateY(-20px)';
+        setTimeout(() => message.remove(), 500);
+    }, 3000);
+}
+
+function getReadingProgress() {
+    const content = document.getElementById('bookContent');
+    const windowHeight = window.innerHeight;
+    const documentHeight = document.documentElement.scrollHeight;
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    
+    return Math.min(100, (scrollTop + windowHeight) / documentHeight * 100);
+}
+
+function updateProgress() {
+    const progress = getReadingProgress();
+    const progressFill = document.getElementById('progressFill');
+    const progressText = document.getElementById('progressText');
+    
+    // Обновляем прогресс-бар
+    progressFill.style.width = progress + '%';
+    progressText.innerHTML = `Прогресс: <strong>${Math.round(progress)}%</strong>`;
+    
+    // Обновляем другие статистики
+    updateReadingStats(progress);
+    
+    // Создаем эффекты при достижении вех
+    checkMilestones(progress);
+}
+
+function updateReadingStats(progress) {
+    const totalPages = 300;
+    const pagesRead = Math.round(totalPages * progress / 100);
+    const pagesRemaining = totalPages - pagesRead;
+    const hours = Math.floor(pagesRemaining / 60);
+    const minutes = pagesRemaining % 60;
+    
+    const pagesEl = document.getElementById('pagesRead');
+    const timeEl = document.getElementById('timeRemaining');
+    
+    pagesEl.innerHTML = `Страниц: <strong>${pagesRead}</strong>`;
+    timeEl.innerHTML = `Осталось: <strong>${hours}ч ${minutes}м</strong>`;
+}
+
+function checkMilestones(progress) {
+    const milestones = [25, 50, 75, 90, 100];
+    const currentMilestone = Math.floor(progress / 25) * 25;
+    
+    if (milestones.includes(currentMilestone) && !window[`milestone${currentMilestone}`]) {
+        window[`milestone${currentMilestone}`] = true;
+        celebrateMilestone(currentMilestone);
+    }
+}
+
+function celebrateMilestone(milestone) {
+    console.log(`🎉 Достигнут рубеж ${milestone}%!`);
+    
+    // Создаем праздничные эффекты
+    for (let i = 0; i < 5; i++) {
+        setTimeout(() => createConfetti(), i * 150);
+    }
+    
+    // Показываем поздравление
+    const milestoneMsg = {
+        25: '🚀 Отличное начало! Первая четверть пройдена!',
+        50: '🎯 Полпути! Вы молодец!',
+        75: '🌟 Почти у цели! Осталось совсем немного!',
+        90: '🏁 Финальный рывок! Почти закончили!',
+        100: '🎊 Поздравляем! Вы прочитали книгу!'
+    };
+    
+    if (milestoneMsg[milestone]) {
+        setTimeout(() => {
+            showMessage(milestoneMsg[milestone]);
+        }, 500);
+    }
+}
+
+function celebrateCompletion() {
+    // Большой фейерверк при завершении
+    for (let i = 0; i < 30; i++) {
+        setTimeout(() => createConfetti(), i * 100);
+    }
+    
+    // Создаем баннер завершения
+    const banner = document.createElement('div');
+    banner.className = 'completion-party';
+    banner.innerHTML = `
+        <div style="text-align: center; padding: 2rem;">
+            <div style="font-size: 3rem; margin-bottom: 1rem;">🎉</div>
+            <h3 style="color: var(--fun-purple); margin-bottom: 0.5rem;">Поздравляем!</h3>
+            <p style="color: var(--fun-blue);">Вы завершили чтение книги!</p>
+        </div>
+    `;
+    
+    banner.style.position = 'fixed';
+    banner.style.top = '50%';
+    banner.style.left = '50%';
+    banner.style.transform = 'translate(-50%, -50%)';
+    banner.style.zIndex = '10001';
+    banner.style.background = 'white';
+    banner.style.padding = '0';
+    banner.style.borderRadius = '20px';
+    banner.style.border = '4px solid var(--fun-yellow)';
+    banner.style.boxShadow = '0 0 50px rgba(0,0,0,0.3)';
+    
+    document.body.appendChild(banner);
+    
+    setTimeout(() => {
+        banner.style.opacity = '0';
+        banner.style.transform = 'translate(-50%, -50%) scale(0.5)';
+        setTimeout(() => banner.remove(), 500);
+    }, 3000);
+}
+
+function createConfetti() {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti-item';
+    confetti.innerHTML = ['✨', '🎊', '🎉', '🌟', '💫', '😊', '🎈'][Math.floor(Math.random() * 7)];
+    confetti.style.position = 'fixed';
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.top = '-50px';
+    confetti.style.fontSize = Math.random() * 25 + 15 + 'px';
+    confetti.style.zIndex = '10000';
+    confetti.style.animation = `confettiFall ${Math.random() * 2 + 1}s forwards`;
+    
+    document.body.appendChild(confetti);
+    
+    setTimeout(() => confetti.remove(), 4000);
+}
+
+// Инициализация
+document.addEventListener('DOMContentLoaded', function() {
+    // Запускаем отслеживание прогресса
+    updateProgress();
+    window.addEventListener('scroll', updateProgress);
+    
+    // Добавляем обработчики для изображений
+    document.querySelectorAll('.content-wrapper img').forEach(img => {
+        img.addEventListener('click', function() {
+            this.classList.toggle('happy-effect');
+        });
+    });
+    
+    // Веселое приветствие в консоли
+    console.log('%c📖 Приятного чтения! 😊', 'font-size: 18px; color: #9d4edd; font-weight: bold;');
+    console.log('%cПусть эта книга принесет вам хорошее настроение! ✨', 'font-size: 14px; color: #4d96ff;');
+    
+    // Автоматически включаем пузыри на 5 секунд при загрузке
+    setTimeout(() => {
+        if (!bubblesActive) {
+            toggleBubbles();
+            setTimeout(() => {
+                if (bubblesActive) toggleBubbles();
+            }, 5000);
+        }
+    }, 1000);
+    
+    // Добавляем случайные веселые эффекты при прокрутке
+    let lastScroll = 0;
+    window.addEventListener('scroll', () => {
+        const currentScroll = window.pageYOffset;
+        if (currentScroll > lastScroll + 300) {
+            // Прокрутили вниз на 300px - создаем эффект
+            if (Math.random() > 0.7) {
+                createEffect(['📚', '✨', '🌟', '😊'][Math.floor(Math.random() * 4)]);
+            }
+            lastScroll = currentScroll;
+        }
+    });
+});
+</script>
+{% endblock %}

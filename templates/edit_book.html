@@ -1,0 +1,1217 @@
+{% extends "base.html" %}
+
+{% block title %}📝 Редактировать книгу ✨{% endblock %}
+
+{% block content %}
+<div class="fun-edit-container">
+    <!-- Веселый фон с пузырьками -->
+    <div class="fun-background">
+        {% for i in range(25) %}
+        <div class="bubble"></div>
+        {% endfor %}
+        {% for i in range(12) %}
+        <div class="floating-emoji">📝</div>
+        {% endfor %}
+    </div>
+    
+    <!-- Основной контейнер -->
+    <div class="fun-edit-form">
+        <!-- Веселый баннер -->
+        <div class="edit-banner-fun">
+            <div class="banner-emoji spin">✏️</div>
+            <div class="banner-content-fun">
+                <h1><span class="emoji-bounce">📖</span> Редактировать книгу <span class="emoji-bounce">📖</span></h1>
+                <p class="banner-subtitle-fun">Придайте книге новый забавный вид!</p>
+                <div class="banner-decoration-fun">
+                    <span class="wiggle">✨</span>
+                    <span class="spin">🌟</span>
+                    <span class="bounce">🎨</span>
+                </div>
+            </div>
+            <div class="banner-emoji spin">📚</div>
+        </div>
+        
+        <!-- Информация о книге -->
+        <div class="book-info-fun">
+            <div class="info-card-fun">
+                <div class="info-icon-fun bounce">📖</div>
+                <div class="info-content-fun">
+                    <h3><span class="emoji-wiggle">ℹ️</span> Редактируемая книга:</h3>
+                    <p><strong>{{ book.title }}</strong>{% if book.author %} — {{ book.author }}{% endif %}</p>
+                    {% if book.genre %}
+                    <p class="book-genre-fun">🎭 {{ book.genre }}</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <!-- Форма редактирования -->
+        <div class="form-fun-card">
+            <form method="post" action="/book/{{ book.id }}/edit" enctype="multipart/form-data" id="editBookForm" class="fun-form">
+                <!-- Основные поля -->
+                <div class="form-section-fun">
+                    <div class="section-header-fun">
+                        <div class="section-icon-fun wiggle">📝</div>
+                        <h3>Основная информация</h3>
+                    </div>
+                    
+                    <div class="form-group-fun">
+                        <div class="input-label-fun">
+                            <span class="emoji">📖</span> Название книги <span class="required">*</span>
+                        </div>
+                        <div class="input-wrapper-fun">
+                            <div class="input-icon-fun bounce">
+                                <span>📝</span>
+                            </div>
+                            <input type="text" 
+                                   id="title" 
+                                   name="title" 
+                                   required 
+                                   value="{{ book.title }}"
+                                   placeholder="Введите название книги..."
+                                   class="fun-input"
+                                   onfocus="showInputHint('🎯 Придумайте интересное название!')">
+                            <div class="input-decoration-fun spin">✨</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-fun">
+                        <div class="input-label-fun">
+                            <span class="emoji">✍️</span> Автор <span class="required">*</span>
+                        </div>
+                        <div class="input-wrapper-fun">
+                            <div class="input-icon-fun bounce">
+                                <span>👤</span>
+                            </div>
+                            <input type="text" 
+                                   id="author" 
+                                   name="author" 
+                                   required 
+                                   value="{{ book.author }}"
+                                   placeholder="Имя автора..."
+                                   class="fun-input"
+                                   onfocus="showInputHint('🎨 Укажите талантливого автора!')">
+                            <div class="input-decoration-fun spin">🌟</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Детали книги -->
+                <div class="form-section-fun">
+                    <div class="section-header-fun">
+                        <div class="section-icon-fun wiggle">🎭</div>
+                        <h3>Детали книги</h3>
+                    </div>
+                    
+                    <div class="form-row-fun">
+                        <div class="form-group-fun">
+                            <div class="input-label-fun">
+                                <span class="emoji">🏷️</span> Жанр
+                            </div>
+                            <div class="input-wrapper-fun">
+                                <div class="input-icon-fun bounce">
+                                    <span>📚</span>
+                                </div>
+                                <input type="text" 
+                                       id="genre" 
+                                       name="genre" 
+                                       value="{{ book.genre or '' }}"
+                                       placeholder="Фантастика, Роман, Приключения..."
+                                       class="fun-input"
+                                       onfocus="showInputHint('🎭 Выберите подходящий жанр!')">
+                                <div class="input-decoration-fun spin">🎨</div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-fun">
+                            <div class="input-label-fun">
+                                <span class="emoji">📅</span> Год издания
+                            </div>
+                            <div class="input-wrapper-fun">
+                                <div class="input-icon-fun bounce">
+                                    <span>🗓️</span>
+                                </div>
+                                <input type="number" 
+                                       id="year" 
+                                       name="year" 
+                                       min="1000" 
+                                       max="2024"
+                                       value="{{ book.year or '' }}"
+                                       placeholder="2023"
+                                       class="fun-input"
+                                       onfocus="showInputHint('⏳ Когда книга увидела свет?')">
+                                <div class="input-decoration-fun spin">🎯</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Описание -->
+                <div class="form-section-fun">
+                    <div class="section-header-fun">
+                        <div class="section-icon-fun wiggle">📄</div>
+                        <h3>Описание</h3>
+                    </div>
+                    
+                    <div class="form-group-fun">
+                        <div class="input-label-fun">
+                            <span class="emoji">📝</span> Описание
+                        </div>
+                        <div class="input-wrapper-fun">
+                            <textarea id="description" 
+                                      name="description" 
+                                      rows="4"
+                                      placeholder="Расскажите, о чем эта книга..."
+                                      class="fun-textarea"
+                                      onfocus="showInputHint('📖 Напишите увлекательное описание!')">{{ book.description or '' }}</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-fun">
+                        <div class="input-label-fun">
+                            <span class="emoji">📌</span> Общие заметки
+                        </div>
+                        <div class="input-wrapper-fun">
+                            <textarea id="notes" 
+                                      name="notes" 
+                                      rows="3"
+                                      placeholder="Заметки о книге для всех читателей..."
+                                      class="fun-textarea"
+                                      onfocus="showInputHint('💡 Поделитесь интересными фактами!')">{{ book.notes or '' }}</textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group-fun">
+                        <div class="input-label-fun">
+                            <span class="emoji">📖</span> Содержание
+                        </div>
+                        <div class="input-wrapper-fun">
+                            <textarea id="content" 
+                                      name="content" 
+                                      rows="10"
+                                      placeholder="Полный текст книги или вставьте HTML..."
+                                      class="fun-textarea large"
+                                      onfocus="showInputHint('🎨 Добавьте содержимое книги!')">{{ book.content or '' }}</textarea>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Обложка -->
+                <div class="form-section-fun">
+                    <div class="section-header-fun">
+                        <div class="section-icon-fun wiggle">🖼️</div>
+                        <h3>Обложка книги</h3>
+                    </div>
+                    
+                    <div class="form-group-fun">
+                        <div class="input-label-fun">
+                            <span class="emoji">🖼️</span> Изображение обложки
+                        </div>
+                        
+                        <!-- Загрузка файла -->
+                        <div class="file-upload-fun" onclick="document.getElementById('image').click()">
+                            <div class="upload-icon-fun bounce">📤</div>
+                            <div class="upload-text-fun">
+                                <div class="upload-title-fun">Загрузите обложку</div>
+                                <div class="upload-hint-fun">Нажмите или перетащите файл</div>
+                            </div>
+                            <input type="file" 
+                                   id="image" 
+                                   name="image" 
+                                   accept="image/*" 
+                                   style="display: none;"
+                                   onchange="previewImage(event)">
+                        </div>
+                        
+                        <!-- Текущая обложка -->
+                        {% if book.image_filename %}
+                        <div id="currentImage" class="current-image-fun">
+                            <div class="current-header-fun">
+                                <span class="emoji">📖</span> Текущая обложка
+                            </div>
+                            <div class="current-content-fun">
+                                <img src="/static/img/book_covers/{{ book.image_filename }}" 
+                                     alt="{{ book.title }}" 
+                                     class="current-cover-fun">
+                                <div class="current-info-fun">
+                                    <p><strong>{{ book.title }}</strong></p>
+                                    <p><span class="emoji">💡</span> Новое изображение заменит текущее</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Предпросмотр -->
+                        <div id="imagePreview" class="preview-fun" style="display: none;">
+                            <div class="preview-header-fun">
+                                <span class="emoji">👀</span> Предпросмотр
+                            </div>
+                            <div class="preview-content-fun">
+                                <img id="preview" src="#" alt="Предпросмотр" class="preview-image-fun">
+                                <div id="imageInfo" class="preview-info-fun"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Информация -->
+                        <div class="info-tips-fun">
+                            <div class="info-tip-fun">
+                                <span class="emoji">💡</span>
+                                <div class="tip-content">
+                                    <strong>Рекомендации:</strong> JPG/PNG до 5MB, лучше 600×900px
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Кнопки -->
+                <div class="form-section-fun actions-section">
+                    <div class="section-header-fun">
+                        <div class="section-icon-fun wiggle">🎯</div>
+                        <h3>Действия</h3>
+                    </div>
+                    
+                    <div class="actions-fun">
+                        <button type="submit" class="btn-fun-save" onclick="animateButton(this)">
+                            <div class="btn-content-fun">
+                                <div class="btn-icon-fun spin">💾</div>
+                                <div class="btn-text-fun">Сохранить изменения</div>
+                            </div>
+                        </button>
+                        
+                        <div class="action-buttons-fun">
+                            <a href="/book/{{ book.id }}" class="btn-fun-cancel">
+                                <span class="emoji">↩️</span> Отмена
+                            </a>
+                            <a href="/book/{{ book.id }}/delete" 
+                               class="btn-fun-delete"
+                               onclick="return confirmDelete('{{ book.title }}')">
+                                <span class="emoji">🗑️</span> Удалить
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Подсказки -->
+        <div class="hints-fun">
+            <div class="hint-card-fun">
+                <div class="hint-icon-fun spin">💡</div>
+                <div class="hint-content-fun">
+                    <h3><span class="emoji">🌟</span> Полезные советы</h3>
+                    <div class="hints-grid-fun">
+                        <div class="hint-item-fun">
+                            <div class="item-icon bounce">📚</div>
+                            <div class="item-content">
+                                <strong>Полные данные</strong>
+                                <p>Заполните все поля для лучшего отображения</p>
+                            </div>
+                        </div>
+                        <div class="hint-item-fun">
+                            <div class="item-icon bounce">🖼️</div>
+                            <div class="item-content">
+                                <strong>Яркая обложка</strong>
+                                <p>Выбирайте привлекательные изображения</p>
+                            </div>
+                        </div>
+                        <div class="hint-item-fun">
+                            <div class="item-icon bounce">⭐</div>
+                            <div class="item-content">
+                                <strong>Обязательные поля</strong>
+                                <p>Название и автор <span class="required">*</span> обязательны</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Цветовая палитра */
+:root {
+    --fun-pink: #FF9FDF;
+    --fun-blue: #6ECBF5;
+    --fun-yellow: #FFD166;
+    --fun-green: #06D6A0;
+    --fun-purple: #A882DD;
+    --light-bg: #F7F9FC;
+}
+
+.fun-edit-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7ff 0%, #f0f8ff 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+}
+
+.fun-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bubble {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(110, 203, 245, 0.1);
+    animation: bubbleFloat 15s infinite linear;
+}
+
+@keyframes bubbleFloat {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) scale(1);
+        opacity: 0;
+    }
+}
+
+.floating-emoji {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: emojiFloat 20s infinite linear;
+    opacity: 0.3;
+}
+
+@keyframes emojiFloat {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Анимации */
+.spin {
+    animation: spin 2s infinite linear;
+}
+
+.bounce {
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.wiggle {
+    animation: wiggle 1.5s infinite ease-in-out;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+/* Основная форма */
+.fun-edit-form {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Баннер */
+.edit-banner-fun {
+    background: linear-gradient(135deg, var(--fun-pink), var(--fun-blue));
+    border-radius: 25px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    color: white;
+    box-shadow: 0 10px 30px rgba(110, 203, 245, 0.3);
+    border: 3px solid white;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-emoji {
+    font-size: 2.5rem;
+}
+
+.banner-content-fun h1 {
+    margin: 0;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    margin-bottom: 0.5rem;
+}
+
+.banner-subtitle-fun {
+    color: white;
+    opacity: 0.9;
+    margin-bottom: 1rem;
+}
+
+.banner-decoration-fun {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    font-size: 1.2rem;
+}
+
+/* Информация о книге */
+.book-info-fun {
+    margin-bottom: 2rem;
+}
+
+.info-card-fun {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 3px solid var(--fun-yellow);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.info-icon-fun {
+    font-size: 2.5rem;
+    color: var(--fun-purple);
+}
+
+.info-content-fun h3 {
+    color: var(--fun-purple);
+    margin-bottom: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.book-genre-fun {
+    background: rgba(168, 130, 221, 0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    display: inline-block;
+    color: var(--fun-purple);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* Карточка формы */
+.form-fun-card {
+    background: white;
+    border-radius: 25px;
+    padding: 2rem;
+    border: 3px solid var(--fun-purple);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+/* Секции */
+.form-section-fun {
+    margin-bottom: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px dashed var(--fun-blue);
+}
+
+.actions-section {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.section-header-fun {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.section-icon-fun {
+    font-size: 2rem;
+    color: var(--fun-pink);
+}
+
+.section-header-fun h3 {
+    color: var(--fun-purple);
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+/* Элементы формы */
+.form-group-fun {
+    margin-bottom: 1.5rem;
+}
+
+.input-label-fun {
+    color: var(--fun-purple);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.required {
+    color: #ff4444;
+    margin-left: 0.2rem;
+}
+
+.input-wrapper-fun {
+    position: relative;
+}
+
+.input-icon-fun {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+    z-index: 1;
+}
+
+.fun-input,
+.fun-textarea {
+    width: 100%;
+    padding: 1rem 1rem 1rem 3rem;
+    border: 2px solid var(--fun-blue);
+    border-radius: 15px;
+    background: white;
+    font-size: 1rem;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.fun-textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.fun-textarea.large {
+    min-height: 200px;
+}
+
+.fun-input:focus,
+.fun-textarea:focus {
+    outline: none;
+    border-color: var(--fun-pink);
+    box-shadow: 0 0 0 3px rgba(255, 159, 223, 0.1);
+    transform: translateY(-2px);
+}
+
+.input-decoration-fun {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+}
+
+/* Строка формы */
+.form-row-fun {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .form-row-fun {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Загрузка файла */
+.file-upload-fun {
+    border: 2px dashed var(--fun-blue);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    background: rgba(110, 203, 245, 0.05);
+    cursor: pointer;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+}
+
+.file-upload-fun:hover {
+    background: rgba(110, 203, 245, 0.1);
+    border-color: var(--fun-pink);
+    transform: translateY(-2px);
+}
+
+.upload-icon-fun {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--fun-pink);
+}
+
+.upload-text-fun {
+    color: var(--fun-purple);
+}
+
+.upload-title-fun {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.upload-hint-fun {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Текущая обложка */
+.current-image-fun {
+    background: rgba(6, 214, 160, 0.05);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--fun-green);
+    margin: 1.5rem 0;
+}
+
+.current-header-fun {
+    color: var(--fun-green);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.current-content-fun {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.current-cover-fun {
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid var(--fun-yellow);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.current-info-fun {
+    flex: 1;
+}
+
+.current-info-fun p {
+    color: var(--fun-green);
+    margin: 0.3rem 0;
+}
+
+/* Предпросмотр */
+.preview-fun {
+    background: rgba(255, 209, 102, 0.05);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--fun-yellow);
+    margin: 1.5rem 0;
+}
+
+.preview-header-fun {
+    color: var(--fun-yellow);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.preview-content-fun {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.preview-image-fun {
+    width: 120px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 3px solid var(--fun-purple);
+}
+
+.preview-info-fun {
+    flex: 1;
+    color: var(--fun-purple);
+    font-size: 0.9rem;
+}
+
+/* Подсказки */
+.info-tips-fun {
+    margin-top: 1rem;
+}
+
+.info-tip-fun {
+    background: rgba(168, 130, 221, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.tip-content {
+    color: var(--fun-purple);
+}
+
+/* Кнопка сохранения */
+.btn-fun-save {
+    width: 100%;
+    background: linear-gradient(135deg, var(--fun-green), var(--fun-blue));
+    color: white;
+    border: none;
+    padding: 1.3rem;
+    border-radius: 15px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+    margin-bottom: 1.5rem;
+}
+
+.btn-fun-save:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(6, 214, 160, 0.3);
+}
+
+.btn-content-fun {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-icon-fun {
+    font-size: 1.5rem;
+}
+
+/* Кнопки действий */
+.actions-fun {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.action-buttons-fun {
+    display: flex;
+    gap: 1rem;
+}
+
+.btn-fun-cancel,
+.btn-fun-delete {
+    flex: 1;
+    text-align: center;
+    padding: 0.9rem 1.5rem;
+    border-radius: 15px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-fun-cancel {
+    background: linear-gradient(135deg, var(--fun-yellow), #FFC107);
+    color: var(--fun-purple);
+}
+
+.btn-fun-cancel:hover {
+    background: linear-gradient(135deg, #FFC107, var(--fun-yellow));
+    transform: translateY(-2px);
+}
+
+.btn-fun-delete {
+    background: linear-gradient(135deg, var(--fun-pink), #FF6B8B);
+    color: white;
+}
+
+.btn-fun-delete:hover {
+    background: linear-gradient(135deg, #FF6B8B, var(--fun-pink));
+    transform: translateY(-2px);
+}
+
+/* Подсказки */
+.hints-fun {
+    margin-top: 2rem;
+}
+
+.hint-card-fun {
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 3px solid var(--fun-yellow);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+.hint-icon-fun {
+    font-size: 2rem;
+    color: var(--fun-pink);
+    margin-bottom: 1rem;
+}
+
+.hint-content-fun h3 {
+    color: var(--fun-purple);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.hints-grid-fun {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.hint-item-fun {
+    background: rgba(110, 203, 245, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+}
+
+.item-icon {
+    font-size: 1.2rem;
+    color: var(--fun-purple);
+    flex-shrink: 0;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .fun-edit-form {
+        padding: 10px;
+    }
+    
+    .edit-banner-fun {
+        flex-direction: column;
+        padding: 1.5rem;
+        gap: 1rem;
+    }
+    
+    .banner-content-fun h1 {
+        font-size: 1.5rem;
+    }
+    
+    .form-fun-card {
+        padding: 1.5rem;
+    }
+    
+    .current-content-fun,
+    .preview-content-fun {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .action-buttons-fun {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    .edit-banner-fun {
+        padding: 1rem;
+    }
+    
+    .banner-content-fun h1 {
+        font-size: 1.3rem;
+    }
+    
+    .form-fun-card {
+        padding: 1rem;
+    }
+    
+    .hints-grid-fun {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Инициализация пузырьков
+    initBubbles();
+    
+    // Эффекты для полей формы
+    initFormEffects();
+    
+    // Показать приветствие
+    showWelcomeMessage();
+});
+
+function initBubbles() {
+    const bubbles = document.querySelectorAll('.bubble');
+    bubbles.forEach((bubble, index) => {
+        const size = Math.random() * 60 + 30;
+        bubble.style.width = size + 'px';
+        bubble.style.height = size + 'px';
+        bubble.style.left = Math.random() * 100 + '%';
+        bubble.style.animationDelay = Math.random() * 15 + 's';
+        bubble.style.background = getRandomGradient();
+    });
+}
+
+function getRandomGradient() {
+    const colors = [
+        'rgba(255, 159, 223, 0.1)',
+        'rgba(110, 203, 245, 0.1)',
+        'rgba(255, 209, 102, 0.1)',
+        'rgba(6, 214, 160, 0.1)'
+    ];
+    return colors[Math.floor(Math.random() * colors.length)];
+}
+
+function initFormEffects() {
+    // Эффект при фокусе
+    const inputs = document.querySelectorAll('.fun-input, .fun-textarea');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.style.transform = 'scale(1.02)';
+            createFocusEffect(this);
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.style.transform = 'scale(1)';
+        });
+    });
+}
+
+function createFocusEffect(element) {
+    const rect = element.getBoundingClientRect();
+    
+    for (let i = 0; i < 3; i++) {
+        const effect = document.createElement('div');
+        effect.innerHTML = '✨';
+        effect.style.position = 'fixed';
+        effect.style.left = rect.left + 'px';
+        effect.style.top = rect.top + 'px';
+        effect.style.fontSize = '0.8rem';
+        effect.style.zIndex = '9999';
+        effect.style.animation = `focusEffect 1s forwards`;
+        effect.style.pointerEvents = 'none';
+        
+        document.body.appendChild(effect);
+        
+        setTimeout(() => effect.remove(), 1000);
+    }
+    
+    // Добавляем анимацию
+    if (!document.querySelector('style[data-focus-effect]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-focus-effect', 'true');
+        style.textContent = `
+            @keyframes focusEffect {
+                0% { transform: translate(0, 0) scale(0); opacity: 0; }
+                50% { transform: translate(${Math.random() * 50 - 25}px, ${Math.random() * 50 - 25}px) scale(1); opacity: 1; }
+                100% { transform: translate(${Math.random() * 100 - 50}px, ${Math.random() * 100 - 50}px) scale(0); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function showInputHint(hint) {
+    // Показываем подсказку в консоли для простоты
+    console.log('%c💡 ' + hint, 'color: #6ECBF5; font-weight: bold;');
+}
+
+function previewImage(event) {
+    const input = event.target;
+    const preview = document.getElementById('preview');
+    const previewContainer = document.getElementById('imagePreview');
+    const imageInfo = document.getElementById('imageInfo');
+    
+    if (input.files && input.files[0]) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        
+        reader.onload = function(e) {
+            preview.src = e.target.result;
+            previewContainer.style.display = 'block';
+            
+            // Информация о файле
+            const sizeInKB = Math.round(file.size / 1024);
+            imageInfo.innerHTML = `
+                <strong>📁 ${file.name}</strong><br>
+                📏 ${sizeInKB} KB<br>
+                🎯 Готово к загрузке!
+            `;
+            
+            // Проверка размера
+            if (file.size > 5 * 1024 * 1024) {
+                showError('Файл слишком большой! Максимум 5MB');
+                input.value = '';
+                previewContainer.style.display = 'none';
+            }
+        };
+        
+        reader.readAsDataURL(file);
+    } else {
+        previewContainer.style.display = 'none';
+    }
+}
+
+function animateButton(button) {
+    button.style.transform = 'scale(0.95)';
+    setTimeout(() => {
+        button.style.transform = 'scale(1)';
+    }, 200);
+    
+    // Эффект сохранения
+    const effect = document.createElement('div');
+    effect.innerHTML = '💾';
+    effect.style.position = 'fixed';
+    effect.style.left = '50%';
+    effect.style.top = '50%';
+    effect.style.fontSize = '3rem';
+    effect.style.transform = 'translate(-50%, -50%) scale(0)';
+    effect.style.opacity = '0';
+    effect.style.zIndex = '9999';
+    effect.style.animation = 'saveEffect 0.5s forwards';
+    effect.style.pointerEvents = 'none';
+    
+    document.body.appendChild(effect);
+    
+    setTimeout(() => effect.remove(), 500);
+    
+    if (!document.querySelector('style[data-save-effect]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-save-effect', 'true');
+        style.textContent = `
+            @keyframes saveEffect {
+                0% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+                50% { transform: translate(-50%, -50%) scale(1.5); opacity: 1; }
+                100% { transform: translate(-50%, -50%) scale(2); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function showError(message) {
+    const errorDiv = document.createElement('div');
+    errorDiv.innerHTML = `
+        <div class="error-icon">❌</div>
+        <div class="error-message">${message}</div>
+    `;
+    
+    errorDiv.style.position = 'fixed';
+    errorDiv.style.top = '20px';
+    errorDiv.style.right = '20px';
+    errorDiv.style.background = 'linear-gradient(135deg, var(--fun-pink), #FF6B8B)';
+    errorDiv.style.color = 'white';
+    errorDiv.style.padding = '1rem 1.5rem';
+    errorDiv.style.borderRadius = '15px';
+    errorDiv.style.boxShadow = '0 5px 20px rgba(0,0,0,0.2)';
+    errorDiv.style.zIndex = '9999';
+    errorDiv.style.display = 'flex';
+    errorDiv.style.alignItems = 'center';
+    errorDiv.style.gap = '0.5rem';
+    errorDiv.style.animation = 'slideIn 0.5s ease-out';
+    
+    document.body.appendChild(errorDiv);
+    
+    setTimeout(() => {
+        errorDiv.style.animation = 'slideOut 0.5s ease-out forwards';
+        setTimeout(() => errorDiv.remove(), 500);
+    }, 3000);
+    
+    if (!document.querySelector('style[data-error-anim]')) {
+        const style = document.createElement('style');
+        style.setAttribute('data-error-anim', 'true');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+function confirmDelete(bookTitle) {
+    return confirm(`Удалить книгу «${bookTitle}»?\n\nЭто действие нельзя будет отменить!`);
+}
+
+function showWelcomeMessage() {
+    setTimeout(() => {
+        console.log('%c📝 Редактируйте книгу с удовольствием! 🎨', 
+            'font-size: 14px; background: linear-gradient(45deg, #FF9FDF, #6ECBF5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold;');
+    }, 1000);
+}
+
+// Предотвращаем отправку формы Enter для удобства
+document.getElementById('editBookForm').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter' && e.target.type !== 'textarea') {
+        e.preventDefault();
+        const effect = document.createElement('div');
+        effect.innerHTML = '↵';
+        effect.style.position = 'absolute';
+        effect.style.left = '50%';
+        effect.style.top = '50%';
+        effect.style.color = 'var(--fun-pink)';
+        effect.style.fontSize = '1.5rem';
+        effect.style.animation = 'enterEffect 0.3s forwards';
+        effect.style.pointerEvents = 'none';
+        
+        e.target.parentElement.appendChild(effect);
+        setTimeout(() => effect.remove(), 300);
+    }
+});
+
+if (!document.querySelector('style[data-enter-effect]')) {
+    const style = document.createElement('style');
+    style.setAttribute('data-enter-effect', 'true');
+    style.textContent = `
+        @keyframes enterEffect {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50px) scale(0); opacity: 0; }
+        }
+    `;
+    document.head.appendChild(style);
+}
+</script>
+{% endblock %}

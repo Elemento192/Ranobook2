@@ -1,0 +1,1032 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} - Библиотека{% endblock %}
+
+{% block content %}
+<div class="book-detail">
+    <!-- Веселый баннер -->
+    <div class="fun-banner">
+        <div class="floating-emojis">📚 ✨ 😊</div>
+        <div class="fun-message">🌟 Читайте с удовольствием! 📖</div>
+        <div class="floating-emojis">💫 📚 🌈</div>
+    </div>
+    
+    <div class="breadcrumb fun-breadcrumb">
+        <a href="/books"><i class="fas fa-arrow-left"></i> Назад к каталогу</a>
+        <span class="fun-icon-small">✨</span>
+    </div>
+    
+    <div class="book-detail-content">
+        <div class="book-cover fun-cover">
+            <div class="fun-frame">
+                <img src="{{ image_url }}" alt="{{ book.title }}" class="book-image-large"
+                     onerror="this.src='/static/img/default_cover.jpg'">
+                <div class="fun-decorations">
+                    <span class="decoration-star">🌟</span>
+                    <span class="decoration-sparkle">✨</span>
+                    <span class="decoration-heart">💫</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="book-info">
+            <div class="fun-title">
+                <h1>{{ book.title }}</h1>
+                <span class="book-icon">📚</span>
+            </div>
+            
+            <p class="book-author-large fun-author">
+                <i class="fas fa-user-pen"></i> {{ book.author }}
+                <span class="author-icon">✍️</span>
+            </p>
+            
+            <div class="book-meta">
+                {% if book.genre %}
+                <span class="meta-tag fun-tag">
+                    <i class="fas fa-tag"></i> {{ book.genre }}
+                    <span class="tag-decor">🎨</span>
+                </span>
+                {% endif %}
+                
+                {% if book.year %}
+                <span class="meta-tag fun-tag">
+                    <i class="fas fa-calendar"></i> {{ book.year }} год
+                    <span class="tag-decor">📅</span>
+                </span>
+                {% endif %}
+                
+                {% if user_book %}
+                    <span class="meta-tag status-{{ user_book.read_status }} fun-status">
+                        {% if user_book.read_status == "read" %}
+                            <i class="fas fa-check-circle"></i> Прочитана мной
+                            <span class="status-icon">✅</span>
+                        {% elif user_book.read_status == "reading" %}
+                            <i class="fas fa-book-open"></i> Читаю сейчас
+                            <span class="status-icon">📖</span>
+                        {% else %}
+                            <i class="fas fa-clock"></i> В моих планах
+                            <span class="status-icon">🎯</span>
+                        {% endif %}
+                    </span>
+                    
+                    {% if user_book.user_rating > 0 %}
+                    <span class="meta-tag rating fun-rating">
+                        <span class="stars">
+                            {% for i in range(5) %}
+                                {% if i < user_book.user_rating %}
+                                    <span class="star-sparkle">★</span>
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </span>
+                        Моя оценка
+                        <span class="rating-icon">⭐</span>
+                    </span>
+                    {% endif %}
+                {% endif %}
+            </div>
+            
+            <!-- КНОПКА ЧИТАТЬ С ВЕСЕЛЫМ ДИЗАЙНОМ -->
+            {% if book.content %}
+            <div class="book-actions fun-actions">
+                <a href="/book/{{ book.id }}/read" class="btn btn-fun">
+                    <i class="fas fa-book-reader"></i> 
+                    <span class="btn-text">Читать книгу</span>
+                    <span class="fun-sparkle">✨</span>
+                    <div class="floating-effect">📚</div>
+                </a>
+            </div>
+            {% endif %}
+            
+            {% if book.description %}
+            <div class="book-description fun-card">
+                <div class="card-header-fun">
+                    <i class="fas fa-file-alt"></i>
+                    <h3>Описание</h3>
+                    <div class="header-decorations">
+                        <span>🌟</span>
+                        <span>📖</span>
+                        <span>🌟</span>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <p>{{ book.description }}</p>
+                </div>
+                <div class="card-footer-fun">
+                    <span class="footer-icon">📚</span>
+                </div>
+            </div>
+            {% endif %}
+            
+            {% if book.notes %}
+            <div class="book-notes fun-card">
+                <div class="card-header-fun">
+                    <i class="fas fa-sticky-note"></i>
+                    <h3>Общие заметки о книге</h3>
+                    <span class="note-icon">📝</span>
+                </div>
+                <p>{{ book.notes }}</p>
+            </div>
+            {% endif %}
+            
+            <div class="book-dates fun-dates">
+                <p class="fun-date">
+                    <i class="fas fa-calendar-plus"></i> 
+                    Добавлена в библиотеку: {{ book.date_added.strftime('%d.%m.%Y') }}
+                    <span class="date-icon">📅</span>
+                </p>
+                {% if user_book and user_book.date_started %}
+                <p class="fun-date">
+                    <i class="fas fa-play-circle"></i> 
+                    Начал читать: {{ user_book.date_started.strftime('%d.%m.%Y') }}
+                    <span class="date-icon">🎬</span>
+                </p>
+                {% endif %}
+                {% if user_book and user_book.date_finished %}
+                <p class="fun-date">
+                    <i class="fas fa-flag-checkered"></i> 
+                    Завершил чтение: {{ user_book.date_finished.strftime('%d.%m.%Y') }}
+                    <span class="date-icon">🏁</span>
+                </p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    
+    {% if user %}
+    <div class="user-actions fun-section">
+        <div class="section-header-fun">
+            <h3><i class="fas fa-user-edit"></i> Мои действия с книгой</h3>
+            <div class="header-sparkles">✨ ✨ ✨</div>
+        </div>
+        
+        {% if book.content %}
+        <div class="book-actions fun-actions" style="margin-bottom: 1.5rem;">
+            <a href="/book/{{ book.id }}/read" class="btn btn-fun-secondary">
+                <i class="fas fa-book-reader"></i> Читать книгу
+                <span class="btn-sparkle">🌟</span>
+            </a>
+        </div>
+        {% endif %}
+        
+        <form method="post" action="/book/{{ book.id }}/update-status" class="status-form fun-form">
+            <div class="form-row">
+                <div class="form-group fun-form-group">
+                    <label for="read_status" class="fun-label">
+                        <i class="fas fa-bookmark"></i> Статус чтения
+                        <span class="label-icon">📚</span>
+                    </label>
+                    <select id="read_status" name="read_status" class="fun-select">
+                        {% if user_book %}
+                            <option value="plan_to_read" {% if user_book.read_status == "plan_to_read" %}selected{% endif %}>
+                                📚 Запланировать
+                            </option>
+                            <option value="reading" {% if user_book.read_status == "reading" %}selected{% endif %}>
+                                📖 Читаю сейчас
+                            </option>
+                            <option value="read" {% if user_book.read_status == "read" %}selected{% endif %}>
+                                ✅ Прочитано
+                            </option>
+                        {% else %}
+                            <option value="plan_to_read">📚 Запланировать</option>
+                            <option value="reading">📖 Читаю сейчас</option>
+                            <option value="read">✅ Прочитано</option>
+                        {% endif %}
+                    </select>
+                </div>
+                
+                <div class="form-group fun-form-group">
+                    <label for="user_rating" class="fun-label">
+                        <i class="fas fa-star"></i> Моя личная оценка
+                        <span class="label-icon">⭐</span>
+                    </label>
+                    <select id="user_rating" name="user_rating" class="fun-select">
+                        <option value="0">🌟 Не оценено</option>
+                        {% for i in range(1, 6) %}
+                            <option value="{{ i }}" {% if user_book and user_book.user_rating == i %}selected{% endif %}>
+                                {% for star in range(i) %}★{% endfor %}{% for star in range(5-i) %}☆{% endfor %} {{ i }} звезд
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+            
+            <div class="form-group fun-form-group">
+                <label for="user_notes" class="fun-label">
+                    <i class="fas fa-sticky-note"></i> Мои личные заметки
+                    <span class="label-icon">📝</span>
+                </label>
+                <textarea id="user_notes" name="user_notes" rows="3" class="fun-textarea"
+                          placeholder="Ваши мысли и впечатления о книге...">{% if user_book %}{{ user_book.user_notes or '' }}{% endif %}</textarea>
+            </div>
+            
+            {% if user_book %}
+                {% if user_book.date_started %}
+                <div class="user-book-dates fun-dates">
+                    <small><i class="fas fa-play-circle"></i> Начал читать: {{ user_book.date_started.strftime('%d.%m.%Y') }}</small>
+                    {% if user_book.date_finished %}
+                    <small><i class="fas fa-flag-checkered"></i> Завершил: {{ user_book.date_finished.strftime('%d.%m.%Y') }}</small>
+                    {% endif %}
+                </div>
+                {% endif %}
+            {% endif %}
+            
+            <button type="submit" class="btn btn-fun-submit">
+                {% if user_book %}
+                    <i class="fas fa-save"></i> Обновить статус
+                {% else %}
+                    <i class="fas fa-plus"></i> Добавить в мою коллекцию
+                {% endif %}
+                <span class="button-sparkle">✨</span>
+            </button>
+        </form>
+        
+        <div class="add-comment fun-comment">
+            <div class="section-header-fun">
+                <h3><i class="fas fa-comment"></i> Добавить отзыв (видят все пользователи)</h3>
+                <span class="comment-icon">💬</span>
+            </div>
+            <form method="post" action="/book/{{ book.id }}/add-comment" class="fun-form">
+                <div class="form-group fun-form-group">
+                    <label for="rating_comment" class="fun-label">
+                        <i class="fas fa-star"></i> Оценка для отзыва
+                        <span class="label-icon">⭐</span>
+                    </label>
+                    <select id="rating_comment" name="rating" required class="fun-select">
+                        <option value="5">5 ★★★★★ Отлично!</option>
+                        <option value="4">4 ★★★★ Хорошо</option>
+                        <option value="3">3 ★★★ Нормально</option>
+                        <option value="2">2 ★★ Плохо</option>
+                        <option value="1">1 ★ Ужасно</option>
+                    </select>
+                </div>
+                
+                <div class="form-group fun-form-group">
+                    <label for="text" class="fun-label">
+                        <i class="fas fa-pen"></i> Текст отзыва
+                        <span class="label-icon">✍️</span>
+                    </label>
+                    <textarea id="text" name="text" rows="4" class="fun-textarea"
+                              placeholder="Поделитесь вашим мнением о книге..." required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-fun-submit">
+                    <i class="fas fa-paper-plane"></i> Отправить отзыв
+                    <span class="button-sparkle">💫</span>
+                </button>
+            </form>
+        </div>
+    </div>
+    {% else %}
+    <div class="login-prompt fun-prompt">
+        <div class="prompt-header">
+            <i class="fas fa-lock"></i>
+            <h4>Привилегии читателя</h4>
+            <span class="prompt-icon">😊</span>
+        </div>
+        <p>Для добавления книги в свою коллекцию и изменения статуса необходимо <a href="/login" class="fun-link">войти в систему</a></p>
+        <p><small>После входа вы сможете отслеживать свой прогресс чтения, ставить оценки и добавлять заметки.</small></p>
+        <div class="prompt-footer">
+            <span>📚 + 😊 = ✨</span>
+        </div>
+    </div>
+    {% endif %}
+    
+    <div class="comments-section fun-comments">
+        <div class="section-header-fun">
+            <h3><i class="fas fa-comments"></i> Отзывы читателей ({{ comments|length }})</h3>
+            <div class="comment-count-decor">📚 {{ comments|length }}</div>
+        </div>
+        
+        {% if comments %}
+            {% for comment_item in comments %}
+            <div class="comment fun-comment-card">
+                <div class="comment-header fun-comment-header">
+                    <span class="comment-user fun-user">
+                        <i class="fas fa-user"></i> 
+                        <!-- ИСПРАВЛЕННАЯ СТРОКА: убрана db.query() -->
+                        {% if comment_item.user %}
+                            {{ comment_item.user.username }}
+                        {% elif comment_item.comment and comment_item.comment.user_id %}
+                            Пользователь #{{ comment_item.comment.user_id }}
+                        {% elif comment_item.user_id %}
+                            Пользователь #{{ comment_item.user_id }}
+                        {% else %}
+                            Анонимный пользователь
+                        {% endif %}
+                        <span class="user-icon">😊</span>
+                    </span>
+                    <span class="comment-rating fun-rating">
+                        <span class="rating-stars">
+                            {% set comment_rating = comment_item.rating if comment_item.rating else (comment_item.comment.rating if comment_item.comment and comment_item.comment.rating else 0) %}
+                            {% for i in range(5) %}
+                                {% if i < comment_rating %}
+                                    <span class="star-active">★</span>
+                                {% else %}
+                                    ☆
+                                {% endif %}
+                            {% endfor %}
+                        </span>
+                        <span class="rating-value">({{ comment_rating }}/5)</span>
+                    </span>
+                </div>
+                <div class="comment-text fun-comment-text">
+                    {% if comment_item.text %}
+                        {{ comment_item.text }}
+                    {% elif comment_item.comment and comment_item.comment.text %}
+                        {{ comment_item.comment.text }}
+                    {% endif %}
+                </div>
+                <div class="comment-date fun-date">
+                    <small><i class="fas fa-clock"></i> 
+                        {% if comment_item.created_at %}
+                            {{ comment_item.created_at.strftime('%d.%m.%Y %H:%M') }}
+                        {% elif comment_item.comment and comment_item.comment.created_at %}
+                            {{ comment_item.comment.created_at.strftime('%d.%m.%Y %H:%M') }}
+                        {% else %}
+                            Дата не указана
+                        {% endif %}
+                    </small>
+                    <span class="date-decor">🕰️</span>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="no-comments fun-empty">
+                <i class="fas fa-comment-slash fa-2x fun-empty-icon"></i>
+                <p>Пока нет отзывов. Будьте первым!</p>
+                <div class="empty-decorations">
+                    <span>✨</span>
+                    <span>📚</span>
+                    <span>✨</span>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    
+    {% if user and user.is_admin %}
+    <div class="admin-actions fun-admin">
+        <div class="admin-header">
+            <h4><i class="fas fa-tools"></i> Действия администратора</h4>
+            <span class="admin-icon">🔧</span>
+        </div>
+        <div class="admin-buttons">
+            <a href="/book/{{ book.id }}/edit" class="btn btn-fun-admin">
+                <i class="fas fa-edit"></i> Редактировать книгу
+                <span class="admin-sparkle">✨</span>
+            </a>
+            <a href="/book/{{ book.id }}/delete" class="btn btn-fun-danger" 
+               onclick="return confirm('Вы уверены, что хотите удалить книгу «{{ book.title }}»? Все связанные отзывы и пользовательские данные также будут удалены.')">
+                <i class="fas fa-trash"></i> Удалить книгу
+                <span class="admin-sparkle">💫</span>
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+/* Легкая и веселая тема */
+:root {
+    --primary-pink: #ffb6c1;
+    --primary-blue: #a8d0e6;
+    --primary-green: #d0f4de;
+    --primary-yellow: #fff3b0;
+    --primary-purple: #e6ccff;
+    --text-dark: #5a5560;
+    --text-light: #9d8ca1;
+    --shadow-light: rgba(0, 0, 0, 0.08);
+}
+
+.fun-banner {
+    background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue), var(--primary-green));
+    color: white;
+    padding: 10px;
+    text-align: center;
+    border-radius: 20px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+.floating-emojis {
+    display: flex;
+    justify-content: space-around;
+    font-size: 1.2rem;
+    animation: gentleFloat 3s infinite ease-in-out;
+}
+
+.fun-message {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin: 5px 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.fun-breadcrumb {
+    background: rgba(168, 208, 230, 0.1);
+    padding: 12px 15px;
+    border-radius: 15px;
+    margin-bottom: 25px;
+    border-left: 4px solid var(--primary-blue);
+    transition: all 0.3s ease;
+}
+
+.fun-breadcrumb:hover {
+    background: rgba(255, 182, 193, 0.1);
+    transform: translateX(5px);
+}
+
+.fun-icon-small {
+    margin-left: 10px;
+    animation: gentleSparkle 2s infinite;
+}
+
+.fun-cover {
+    position: relative;
+}
+
+.fun-frame {
+    position: relative;
+    border: 3px solid var(--primary-blue);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.fun-frame:hover {
+    transform: scale(1.02);
+    border-color: var(--primary-pink);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+}
+
+.fun-decorations {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 1.2rem;
+}
+
+.fun-title {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.fun-title h1 {
+    color: var(--primary-blue);
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+    font-size: 2.5rem;
+    line-height: 1.2;
+}
+
+.book-icon {
+    font-size: 2.5rem;
+    animation: gentleBounce 3s infinite ease-in-out;
+}
+
+.fun-author {
+    color: var(--text-dark);
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.author-icon {
+    font-size: 1.8rem;
+    opacity: 0.7;
+}
+
+.fun-tag {
+    background: linear-gradient(135deg, var(--primary-blue), #8bc5e3) !important;
+    color: white !important;
+    border: none !important;
+    position: relative;
+    overflow: hidden;
+    padding: 12px 20px !important;
+    border-radius: 25px !important;
+    font-weight: 500 !important;
+}
+
+.tag-decor {
+    margin-left: 8px;
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.fun-status {
+    position: relative;
+    padding-right: 35px !important;
+    font-weight: 600 !important;
+}
+
+.status-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1.2rem;
+}
+
+.fun-rating .star-sparkle {
+    color: var(--primary-yellow);
+    animation: gentleGlitter 1.5s infinite alternate;
+}
+
+/* Кнопки с веселым дизайном */
+.btn-fun {
+    background: linear-gradient(135deg, var(--primary-blue), #8bc5e3) !important;
+    color: white !important;
+    border: 2px solid white !important;
+    padding: 15px 35px !important;
+    font-size: 1.2rem !important;
+    font-weight: bold;
+    border-radius: 30px !important;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    box-shadow: 0 8px 25px rgba(168, 208, 230, 0.4) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 15px !important;
+    min-width: 200px;
+    justify-content: center;
+}
+
+.btn-fun:hover {
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 0 12px 30px rgba(168, 208, 230, 0.6) !important;
+    background: linear-gradient(135deg, #8bc5e3, var(--primary-blue)) !important;
+}
+
+.btn-fun:active {
+    transform: translateY(-1px) scale(1.02) !important;
+}
+
+.btn-fun .fun-sparkle {
+    margin-left: 5px;
+    animation: gentleBounce 2s infinite;
+}
+
+.floating-effect {
+    position: absolute;
+    top: -25px;
+    left: 0;
+    right: 0;
+    opacity: 0;
+    transition: all 0.3s;
+    font-size: 1.5rem;
+}
+
+.btn-fun:hover .floating-effect {
+    opacity: 1;
+    top: 10px;
+}
+
+/* Карточки с веселым оформлением */
+.fun-card {
+    background: linear-gradient(to bottom right, #ffffff, #f8f9fa) !important;
+    border: 2px solid var(--primary-green) !important;
+    border-radius: 20px !important;
+    padding: 25px !important;
+    margin: 20px 0 !important;
+    position: relative;
+    box-shadow: 0 8px 25px var(--shadow-light) !important;
+    transition: all 0.3s ease;
+}
+
+.fun-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 35px rgba(0,0,0,0.15) !important;
+    border-color: var(--primary-pink) !important;
+}
+
+.card-header-fun {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    color: var(--primary-blue);
+    border-bottom: 2px dashed var(--primary-blue);
+    padding-bottom: 15px;
+}
+
+.card-header-fun h3 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.header-decorations {
+    margin-left: auto;
+    display: flex;
+    gap: 10px;
+    font-size: 1.2rem;
+}
+
+.card-content {
+    line-height: 1.8;
+    color: var(--text-dark);
+    font-size: 1.1rem;
+}
+
+.card-footer-fun {
+    margin-top: 20px;
+    text-align: right;
+    padding-top: 15px;
+    border-top: 1px dashed var(--primary-green);
+}
+
+/* Формы с веселым дизайном */
+.fun-form-group {
+    margin-bottom: 25px;
+}
+
+.fun-label {
+    color: var(--primary-blue) !important;
+    font-weight: 600;
+    display: flex !important;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.fun-select {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--primary-green) !important;
+    border-radius: 15px !important;
+    background: white;
+    color: var(--text-dark);
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    font-family: inherit;
+    box-shadow: inset 0 2px 8px var(--shadow-light);
+}
+
+.fun-select:focus {
+    outline: none;
+    border-color: var(--primary-pink) !important;
+    box-shadow: 0 0 0 3px rgba(255, 182, 193, 0.2), inset 0 2px 8px var(--shadow-light) !important;
+    transform: translateY(-2px);
+}
+
+.fun-textarea {
+    width: 100%;
+    padding: 18px;
+    border: 2px solid var(--primary-green) !important;
+    border-radius: 15px !important;
+    background: #f8f9fa;
+    color: var(--text-dark);
+    font-size: 1rem;
+    resize: vertical;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    line-height: 1.6;
+    min-height: 120px;
+}
+
+.fun-textarea:focus {
+    outline: none;
+    border-color: var(--primary-pink) !important;
+    box-shadow: 0 0 0 3px rgba(255, 182, 193, 0.2) !important;
+    background: white;
+}
+
+.btn-fun-submit {
+    background: linear-gradient(135deg, var(--primary-green), #a8e6cf) !important;
+    color: var(--text-dark) !important;
+    border: 2px solid white !important;
+    padding: 15px 30px !important;
+    border-radius: 25px !important;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    box-shadow: 0 8px 25px rgba(208, 244, 222, 0.4) !important;
+}
+
+.btn-fun-submit:hover {
+    transform: translateY(-3px) scale(1.05) !important;
+    box-shadow: 0 12px 30px rgba(208, 244, 222, 0.6) !important;
+    background: linear-gradient(135deg, #a8e6cf, var(--primary-green)) !important;
+    color: var(--text-dark) !important;
+}
+
+/* Секция комментариев */
+.fun-comments {
+    background: linear-gradient(to bottom, #f8f9fa, #e9ecef);
+    padding: 30px;
+    border-radius: 20px;
+    margin-top: 40px;
+    border: 2px solid var(--primary-blue);
+    box-shadow: 0 10px 30px var(--shadow-light);
+}
+
+.fun-comment-card {
+    background: white;
+    border: 2px solid var(--primary-green);
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 20px;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.fun-comment-card:hover {
+    transform: translateX(8px);
+    border-color: var(--primary-pink);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.fun-comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.fun-user {
+    color: var(--primary-blue);
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.1rem;
+}
+
+.fun-empty {
+    text-align: center;
+    padding: 50px;
+    background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+    border-radius: 15px;
+    border: 2px dashed var(--primary-blue);
+}
+
+.fun-empty-icon {
+    color: var(--primary-blue);
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+.empty-decorations {
+    margin-top: 20px;
+    font-size: 1.8rem;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+/* Анимации */
+@keyframes gentleGlitter {
+    0% { opacity: 1; text-shadow: 0 0 5px rgba(255, 243, 176, 0.5); }
+    100% { opacity: 0.7; text-shadow: 0 0 15px rgba(255, 243, 176, 0.8); }
+}
+
+@keyframes gentleBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+@keyframes gentleSparkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.2); }
+}
+
+/* Дополнительные веселые элементы */
+.book-detail::before {
+    content: "✨";
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    font-size: 2.5rem;
+    opacity: 0.1;
+    z-index: -1;
+    animation: gentleFloat 5s infinite ease-in-out;
+}
+
+.book-detail::after {
+    content: "📚";
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    font-size: 2.5rem;
+    opacity: 0.1;
+    z-index: -1;
+    animation: gentleBounce 6s infinite;
+}
+
+/* Кнопка "Назад" с анимацией */
+.fun-breadcrumb a {
+    position: relative;
+    padding-right: 30px;
+    transition: all 0.3s ease;
+}
+
+.fun-breadcrumb a:hover {
+    color: var(--primary-pink);
+    transform: translateX(-5px);
+}
+
+.fun-breadcrumb a::after {
+    content: "←";
+    position: absolute;
+    right: 0;
+    transition: transform 0.3s ease;
+}
+
+.fun-breadcrumb a:hover::after {
+    transform: translateX(-5px);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .fun-title {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .book-icon {
+        order: -1;
+    }
+    
+    .btn-fun {
+        padding: 12px 25px !important;
+        font-size: 1.1rem !important;
+        min-width: auto;
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .fun-card {
+        padding: 20px !important;
+    }
+    
+    .fun-comment-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .fun-rating {
+        align-self: flex-start;
+    }
+}
+
+@media (max-width: 576px) {
+    .fun-title h1 {
+        font-size: 2rem;
+    }
+    
+    .fun-author {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .book-meta {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .fun-banner {
+        padding: 8px;
+    }
+    
+    .fun-message {
+        font-size: 1rem;
+    }
+}
+</style>
+
+<script>
+// Веселые эффекты для страницы книги
+document.addEventListener('DOMContentLoaded', function() {
+    // Анимация звезд в оценках
+    const stars = document.querySelectorAll('.star-sparkle, .star-active');
+    stars.forEach(star => {
+        setInterval(() => {
+            const randomScale = Math.random() * 0.3 + 0.8;
+            star.style.transform = `scale(${randomScale})`;
+        }, Math.random() * 1000 + 500);
+    });
+    
+    // Пульсация кнопок
+    const funButtons = document.querySelectorAll('.btn-fun, .btn-fun-submit');
+    funButtons.forEach(button => {
+        setInterval(() => {
+            button.style.transform = 'scale(1.02)';
+            setTimeout(() => {
+                button.style.transform = '';
+            }, 300);
+        }, Math.random() * 8000 + 4000);
+    });
+    
+    // Эффект при наведении на карточки
+    const funCards = document.querySelectorAll('.fun-card, .fun-comment-card');
+    funCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = '';
+        });
+    });
+    
+    // Создаем плавающие эмодзи на странице
+    function createPageFloaters() {
+        const emojis = ['✨', '🌟', '💫', '📚', '📖', '😊'];
+        const container = document.querySelector('.book-detail');
+        
+        for (let i = 0; i < 5; i++) {
+            const floater = document.createElement('div');
+            floater.style.position = 'absolute';
+            floater.style.fontSize = (Math.random() * 30 + 20) + 'px';
+            floater.style.opacity = Math.random() * 0.2 + 0.1;
+            floater.style.zIndex = '-1';
+            floater.style.pointerEvents = 'none';
+            floater.style.animation = `pageFloat ${Math.random() * 10 + 10}s linear infinite`;
+            floater.style.animationDelay = Math.random() * 5 + 's';
+            floater.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+            
+            floater.style.left = Math.random() * 80 + 10 + '%';
+            floater.style.top = Math.random() * 80 + 10 + '%';
+            
+            container.appendChild(floater);
+        }
+    }
+    
+    // Добавляем стиль для анимации
+    const floatStyle = document.createElement('style');
+    floatStyle.textContent = `
+        @keyframes pageFloat {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.1;
+            }
+            25% {
+                transform: translateY(-20px) rotate(90deg);
+                opacity: 0.2;
+            }
+            50% {
+                transform: translateY(-40px) rotate(180deg);
+                opacity: 0.15;
+            }
+            75% {
+                transform: translateY(-20px) rotate(270deg);
+                opacity: 0.2;
+            }
+        }
+        
+        /* Только для десктопов */
+        @media (max-width: 768px) {
+            [style*="animation: pageFloat"] {
+                display: none !important;
+            }
+        }
+    `;
+    document.head.appendChild(floatStyle);
+    
+    // Запускаем эффекты
+    createPageFloaters();
+    
+    // Веселый звук при клике на кнопки (опционально)
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.btn-fun, .btn-fun-submit, .btn-fun-secondary')) {
+            console.log('📚 Веселый клик! ✨');
+            
+            // Добавляем временный эффект
+            const button = e.target.closest('button, a');
+            if (button) {
+                button.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    button.style.transform = '';
+                }, 150);
+            }
+        }
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,1589 @@
+{% extends "base.html" %}
+
+{% block title %}👤 Мой профиль - Библиотека 📚{% endblock %}
+
+{% block content %}
+<div class="profile-fun-container">
+    <!-- Веселый баннер профиля -->
+    <div class="fun-profile-banner">
+        <div class="banner-content-fun">
+            <div class="banner-emoji spin">👤</div>
+            <div class="banner-text-fun">
+                <h1>Мой профиль</h1>
+                <p>Отслеживайте свой прогресс чтения! 📊</p>
+            </div>
+            <div class="banner-emoji bounce">📚</div>
+        </div>
+        <div class="banner-decoration">
+            <span class="wiggle">✨</span>
+            <span class="spin">🌟</span>
+            <span class="bounce">🎯</span>
+        </div>
+    </div>
+    
+    <!-- Информация о пользователе -->
+    <div class="profile-fun-card">
+        <div class="profile-fun-header">
+            <div class="avatar-fun">
+                <div class="avatar-emoji bounce">
+                    👤
+                </div>
+                <div class="avatar-hat wiggle">🎩</div>
+            </div>
+            <div class="user-details-fun">
+                <h2 class="username-fun">{{ user.username }}</h2>
+                <div class="user-meta-fun">
+                    <p class="email-fun">
+                        <span class="emoji wiggle">📧</span> {{ user.email }}
+                    </p>
+                    <p class="date-joined-fun">
+                        <span class="emoji spin">📅</span> Зарегистрирован: {{ user.date_joined.strftime('%d.%m.%Y') if user.date_joined else 'Недавно' }}
+                    </p>
+                    <div class="user-badges-fun">
+                        {% if user.is_admin %}
+                        <span class="badge-fun admin-badge">
+                            <span class="emoji spin">👑</span> Администратор
+                        </span>
+                        {% endif %}
+                        <span class="badge-fun reader-badge">
+                            <span class="emoji bounce">📚</span> Читатель
+                        </span>
+                        <span class="badge-fun active-badge">
+                            <span class="emoji wiggle">⚡</span> Активный
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Анимированные элементы -->
+        <div class="profile-animations">
+            {% for i in range(15) %}
+            <div class="floating-dot"></div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <!-- Статистика -->
+    <div class="fun-stats-container">
+        <div class="stats-header-fun">
+            <h3><span class="emoji spin">📊</span> Моя статистика</h3>
+            <p>Ваши достижения в чтении</p>
+        </div>
+        
+        <div class="fun-stats-grid">
+            <div class="stat-card-fun stat-total">
+                <div class="stat-emoji spin">📚</div>
+                <div class="stat-content-fun">
+                    <div class="stat-number-fun">{{ stats.total if stats else 0 }}</div>
+                    <div class="stat-label-fun">Всего книг</div>
+                </div>
+            </div>
+            
+            <div class="stat-card-fun stat-read">
+                <div class="stat-emoji bounce">✅</div>
+                <div class="stat-content-fun">
+                    <div class="stat-number-fun">{{ stats.read if stats else 0 }}</div>
+                    <div class="stat-label-fun">Прочитано</div>
+                </div>
+            </div>
+            
+            <div class="stat-card-fun stat-reading">
+                <div class="stat-emoji wiggle">📖</div>
+                <div class="stat-content-fun">
+                    <div class="stat-number-fun">{{ stats.reading if stats else 0 }}</div>
+                    <div class="stat-label-fun">Читаю сейчас</div>
+                </div>
+            </div>
+            
+            <div class="stat-card-fun stat-planned">
+                <div class="stat-emoji spin">🎯</div>
+                <div class="stat-content-fun">
+                    <div class="stat-number-fun">{{ stats.plan_to_read if stats else 0 }}</div>
+                    <div class="stat-label-fun">В планах</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- График прогресса -->
+        <div class="progress-chart-fun">
+            <div class="chart-header-fun">
+                <h4><span class="emoji bounce">📈</span> Прогресс чтения</h4>
+            </div>
+            <div class="chart-bars-fun">
+                <div class="chart-bar-container-fun">
+                    <div class="chart-bar-fun read-bar" id="chart-read">
+                        <span class="bar-label">Прочитано</span>
+                    </div>
+                </div>
+                <div class="chart-bar-container-fun">
+                    <div class="chart-bar-fun reading-bar" id="chart-reading">
+                        <span class="bar-label">Читаю сейчас</span>
+                    </div>
+                </div>
+                <div class="chart-bar-container-fun">
+                    <div class="chart-bar-fun planned-bar" id="chart-planned">
+                        <span class="bar-label">В планах</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Моя коллекция книг -->
+    <div class="my-books-fun">
+        <div class="books-header-fun">
+            <h3><span class="emoji spin">📖</span> Моя коллекция книг</h3>
+            <p>Книги, которые вы читаете и планируете прочитать</p>
+        </div>
+        
+        {% if user_books and user_books|length > 0 %}
+        <div class="fun-books-grid">
+            {% for user_book in user_books %}
+            {% set book = user_book.book if user_book.book else None %}
+            <div class="book-card-fun {{ user_book.read_status if user_book.read_status else 'plan_to_read' }}">
+                <!-- Обложка книги -->
+                <div class="book-cover-fun">
+                    <img src="{% if book and book.image_filename %}/static/img/book_covers/{{ book.image_filename }}{% else %}/static/img/default_cover.jpg{% endif %}" 
+                         alt="{{ book.title if book else 'Книга' }}"
+                         onerror="this.src='/static/img/default_cover.jpg'"
+                         class="book-image-fun">
+                    <div class="cover-emoji-fun">
+                        {% if user_book.read_status == "read" %}
+                        <span class="emoji spin">✅</span>
+                        {% elif user_book.read_status == "reading" %}
+                        <span class="emoji bounce">📖</span>
+                        {% else %}
+                        <span class="emoji wiggle">🎯</span>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <!-- Информация о книге -->
+                <div class="book-info-fun">
+                    <!-- Статус книги -->
+                    <div class="book-status-fun">
+                        {% if user_book.read_status == "read" %}
+                        <span class="status-badge-fun status-read">
+                            <span class="emoji spin">✅</span> Прочитана
+                        </span>
+                        {% elif user_book.read_status == "reading" %}
+                        <span class="status-badge-fun status-reading">
+                            <span class="emoji bounce">📖</span> Читаю сейчас
+                        </span>
+                        {% else %}
+                        <span class="status-badge-fun status-planned">
+                            <span class="emoji wiggle">🎯</span> В планах
+                        </span>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Заголовок книги -->
+                    <h3 class="book-title-fun">
+                        <a href="/book/{{ book.id if book else '#' }}">{{ book.title if book else 'Книга' }}</a>
+                    </h3>
+                    
+                    <!-- Автор -->
+                    {% if book %}
+                    <p class="book-author-fun">
+                        <span class="emoji wiggle">✍️</span> {{ book.author if book.author else 'Автор не указан' }}
+                    </p>
+                    {% endif %}
+                    
+                    <!-- Жанр -->
+                    {% if book and book.genre %}
+                    <p class="book-genre-fun">
+                        <span class="emoji spin">🏷️</span> {{ book.genre }}
+                    </p>
+                    {% endif %}
+                    
+                    <!-- Мои заметки -->
+                    {% if user_book.user_notes %}
+                    <div class="book-notes-fun">
+                        <div class="notes-header-fun">
+                            <span class="emoji bounce">📝</span> Мои заметки:
+                        </div>
+                        <div class="notes-content-fun">
+                            {{ user_book.user_notes[:100] }}{% if user_book.user_notes|length > 100 %}...{% endif %}
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <!-- Даты -->
+                    <div class="book-dates-fun">
+                        {% if user_book.date_started %}
+                        <div class="date-item-fun">
+                            <span class="emoji">▶️</span> Начал: {{ user_book.date_started.strftime('%d.%m.%Y') if user_book.date_started else '' }}
+                        </div>
+                        {% endif %}
+                        {% if user_book.date_finished %}
+                        <div class="date-item-fun">
+                            <span class="emoji">🏁</span> Закончил: {{ user_book.date_finished.strftime('%d.%m.%Y') if user_book.date_finished else '' }}
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <!-- Кнопки -->
+                    <div class="book-actions-fun">
+                        {% if book %}
+                        <a href="/book/{{ book.id }}" class="btn-book-action-fun btn-edit-fun">
+                            <span class="emoji wiggle">✏️</span> Изменить статус
+                        </a>
+                        <a href="/book/{{ book.id }}#comments" class="btn-book-action-fun btn-review-fun">
+                            <span class="emoji bounce">💬</span> Отзыв
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Пустая коллекция -->
+        <div class="empty-collection-fun">
+            <div class="empty-content-fun">
+                <div class="empty-emoji bounce">📚</div>
+                <h4>Ваша коллекция пуста</h4>
+                <p>Добавьте книги, чтобы начать читать!</p>
+                <p class="empty-hint-fun"><span class="emoji spin">💡</span> Идеи для начала: популярные книги, бестселлеры, классика</p>
+                <a href="/books" class="btn-fun-explore">
+                    <span class="emoji bounce">🔍</span> Найти книги
+                </a>
+            </div>
+            <div class="empty-suggestions-fun">
+                <h5><span class="emoji wiggle">🌟</span> Популярные книги:</h5>
+                <div class="suggestions-list">
+                    <div class="suggestion-item">
+                        <span class="emoji spin">📖</span>
+                        <span>Современная проза</span>
+                    </div>
+                    <div class="suggestion-item">
+                        <span class="emoji bounce">🎨</span>
+                        <span>Художественная литература</span>
+                    </div>
+                    <div class="suggestion-item">
+                        <span class="emoji wiggle">🚀</span>
+                        <span>Научная фантастика</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    
+    <!-- Цели на будущее -->
+    <div class="future-goals">
+        <div class="goals-header-fun">
+            <h3><span class="emoji bounce">🎯</span> Мои цели чтения</h3>
+            <p>Что я планирую прочитать в ближайшее время</p>
+        </div>
+        
+        <div class="goals-content-fun">
+            <div class="goal-form-fun">
+                <div class="form-group-fun">
+                    <label for="reading_goal">
+                        <span class="emoji wiggle">📚</span> Цель по книгам
+                    </label>
+                    <div class="input-group-fun">
+                        <div class="input-emoji spin">🎯</div>
+                        <input type="number" 
+                               id="reading_goal" 
+                               name="reading_goal" 
+                               min="1" 
+                               max="100" 
+                               value="12"
+                               placeholder="Сколько книг планируете?">
+                        <div class="input-label-right">книг</div>
+                    </div>
+                </div>
+                
+                <div class="form-group-fun">
+                    <label for="reading_time">
+                        <span class="emoji spin">⏰</span> Время на чтение
+                    </label>
+                    <div class="input-group-fun">
+                        <div class="input-emoji bounce">📖</div>
+                        <input type="number" 
+                               id="reading_time" 
+                               name="reading_time" 
+                               min="10" 
+                               max="240" 
+                               value="30"
+                               placeholder="Минут в день">
+                        <div class="input-label-right">минут</div>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn-set-goals-fun" onclick="setReadingGoals()">
+                    <span class="emoji wiggle">✨</span> Установить цели
+                </button>
+            </div>
+            
+            <div class="motivation-fun">
+                <div class="motivation-card-fun">
+                    <div class="motivation-emoji spin">💪</div>
+                    <div class="motivation-content-fun">
+                        <h4><span class="emoji bounce">🌟</span> Совет для чтения:</h4>
+                        <p>Читайте по 20 минут каждый день - это лучшая инвестиция в себя!</p>
+                        <p class="motivation-stats-fun">
+                            <span class="emoji wiggle">📊</span> 
+                            <strong>20 минут × 365 дней = 7300 минут чтения в год!</strong>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Полезные советы -->
+    <div class="reading-tips">
+        <div class="tips-content-fun">
+            <div class="tips-emoji spin">💡</div>
+            <div class="tips-text-fun">
+                <h3><span class="emoji bounce">📚</span> Советы для чтения</h3>
+                <p>Составляйте списки книг, отслеживайте прогресс и делитесь впечатлениями. Это отличный способ начать полезную привычку!</p>
+                <div class="tips-list-fun">
+                    <span class="tip-item"><span class="emoji wiggle">📅</span> Читайте каждый день</span>
+                    <span class="tip-item"><span class="emoji spin">🎯</span> Ставьте цели</span>
+                    <span class="tip-item"><span class="emoji bounce">💬</span> Делитесь впечатлениями</span>
+                    <span class="tip-item"><span class="emoji wiggle">🌟</span> Открывайте новое</span>
+                </div>
+            </div>
+            <div class="tips-emoji bounce">✨</div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Цветовая палитра */
+:root {
+    --fun-pink: #FF9FDF;
+    --fun-blue: #6ECBF5;
+    --fun-yellow: #FFD166;
+    --fun-green: #06D6A0;
+    --fun-purple: #A882DD;
+    --light-bg: #F7F9FC;
+}
+
+/* Анимации */
+.spin {
+    animation: spin 2s infinite linear;
+}
+
+.bounce {
+    animation: bounce 2s infinite ease-in-out;
+}
+
+.wiggle {
+    animation: wiggle 1.5s infinite ease-in-out;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+}
+
+/* Контейнер профиля */
+.profile-fun-container {
+    background: white;
+    border-radius: 25px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border: 3px solid var(--fun-purple);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Баннер */
+.fun-profile-banner {
+    background: linear-gradient(135deg, var(--fun-pink), var(--fun-blue));
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: white;
+    border: 3px solid white;
+    position: relative;
+    overflow: hidden;
+}
+
+.banner-content-fun {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+}
+
+.banner-emoji {
+    font-size: 3rem;
+}
+
+.banner-text-fun h1 {
+    margin: 0;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+.banner-text-fun p {
+    margin: 0;
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.banner-decoration {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* Карточка профиля */
+.profile-fun-card {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 3px solid var(--fun-yellow);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.profile-fun-header {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.avatar-fun {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--fun-purple), #A56CC1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--fun-blue);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+}
+
+.avatar-emoji {
+    font-size: 3.5rem;
+    color: white;
+}
+
+.avatar-hat {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2rem;
+}
+
+.user-details-fun {
+    flex: 1;
+    min-width: 300px;
+}
+
+.username-fun {
+    color: var(--fun-purple);
+    font-size: 2.2rem;
+    margin-bottom: 1rem;
+    background: linear-gradient(45deg, var(--fun-purple), var(--fun-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.user-meta-fun p {
+    color: var(--fun-purple);
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.user-badges-fun {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+.badge-fun {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.admin-badge {
+    background: linear-gradient(135deg, var(--fun-yellow), #FFC107);
+    color: var(--fun-purple);
+    border: 2px solid var(--fun-purple);
+}
+
+.reader-badge {
+    background: linear-gradient(135deg, var(--fun-green), #06d6a0);
+    color: white;
+    border: 2px solid var(--fun-blue);
+}
+
+.active-badge {
+    background: linear-gradient(135deg, var(--fun-blue), #6ecbf5);
+    color: white;
+    border: 2px solid var(--fun-pink);
+}
+
+/* Анимированные точки */
+.profile-animations {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.floating-dot {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(110, 203, 245, 0.3);
+    animation: dotFloat 15s infinite linear;
+}
+
+@keyframes dotFloat {
+    0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.3;
+    }
+    90% {
+        opacity: 0.3;
+    }
+    100% {
+        transform: translateY(-100px) translateX(100px);
+        opacity: 0;
+    }
+}
+
+/* Статистика */
+.fun-stats-container {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 3px solid var(--fun-green);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.stats-header-fun {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.stats-header-fun h3 {
+    color: var(--fun-purple);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.stats-header-fun p {
+    color: var(--fun-blue);
+    font-size: 1.1rem;
+}
+
+.fun-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card-fun {
+    background: rgba(110, 203, 245, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 2px solid transparent;
+    transition: all 0.3s;
+}
+
+.stat-card-fun:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.stat-total { border-color: var(--fun-purple); }
+.stat-read { border-color: var(--fun-green); }
+.stat-reading { border-color: var(--fun-yellow); }
+.stat-planned { border-color: var(--fun-pink); }
+
+.stat-emoji {
+    font-size: 2.5rem;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: white;
+    flex-shrink: 0;
+}
+
+.stat-content-fun {
+    flex: 1;
+}
+
+.stat-number-fun {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin-bottom: 0.3rem;
+    color: var(--fun-purple);
+}
+
+.stat-label-fun {
+    color: var(--fun-blue);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* График прогресса */
+.progress-chart-fun {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--fun-yellow);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.chart-header-fun {
+    margin-bottom: 1.5rem;
+}
+
+.chart-header-fun h4 {
+    color: var(--fun-purple);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.chart-bars-fun {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.chart-bar-container-fun {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.chart-bar-fun {
+    height: 30px;
+    border-radius: 15px;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    color: white;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    min-width: 60px;
+    width: 0%;
+    transition: width 1s ease;
+}
+
+.read-bar {
+    background: linear-gradient(90deg, var(--fun-green), #06d6a0);
+}
+
+.reading-bar {
+    background: linear-gradient(90deg, var(--fun-yellow), #FFC107);
+}
+
+.planned-bar {
+    background: linear-gradient(90deg, var(--fun-pink), #FF6B8B);
+}
+
+/* Мои книги */
+.my-books-fun {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 3px solid var(--fun-pink);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.books-header-fun {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.books-header-fun h3 {
+    color: var(--fun-purple);
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.books-header-fun p {
+    color: var(--fun-blue);
+    font-size: 1.1rem;
+}
+
+.fun-books-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 1rem;
+}
+
+.book-card-fun {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid transparent;
+}
+
+.book-card-fun:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.book-card-fun.read {
+    border-color: var(--fun-green);
+}
+
+.book-card-fun.reading {
+    border-color: var(--fun-yellow);
+}
+
+.book-card-fun.plan_to_read {
+    border-color: var(--fun-blue);
+}
+
+.book-cover-fun {
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    position: relative;
+}
+
+.book-image-fun {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s;
+}
+
+.book-card-fun:hover .book-image-fun {
+    transform: scale(1.1);
+}
+
+.cover-emoji-fun {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: white;
+    color: var(--fun-purple);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+
+.book-info-fun {
+    padding: 1.5rem;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-status-fun {
+    margin-bottom: 1rem;
+}
+
+.status-badge-fun {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.status-read {
+    background: rgba(6, 214, 160, 0.1);
+    color: var(--fun-green);
+    border: 1px solid var(--fun-green);
+}
+
+.status-reading {
+    background: rgba(255, 209, 102, 0.1);
+    color: var(--fun-yellow);
+    border: 1px solid var(--fun-yellow);
+}
+
+.status-planned {
+    background: rgba(110, 203, 245, 0.1);
+    color: var(--fun-blue);
+    border: 1px solid var(--fun-blue);
+}
+
+.book-title-fun {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.3;
+}
+
+.book-title-fun a {
+    color: var(--fun-purple);
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.book-title-fun a:hover {
+    color: var(--fun-pink);
+    text-decoration: underline;
+}
+
+.book-author-fun,
+.book-genre-fun {
+    color: var(--fun-blue);
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.95rem;
+}
+
+.book-notes-fun {
+    background: rgba(255, 159, 223, 0.1);
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    border-left: 4px solid var(--fun-pink);
+    flex-grow: 1;
+}
+
+.notes-header-fun {
+    color: var(--fun-pink);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.notes-content-fun {
+    color: var(--fun-purple);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.book-dates-fun {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin: 1rem 0;
+    font-size: 0.85rem;
+}
+
+.date-item-fun {
+    color: var(--fun-blue);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.3rem 0.5rem;
+    background: rgba(110, 203, 245, 0.1);
+    border-radius: 5px;
+}
+
+.book-actions-fun {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 2px dashed var(--fun-yellow);
+}
+
+.btn-book-action-fun {
+    flex: 1;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-edit-fun {
+    background: linear-gradient(135deg, var(--fun-green), #06d6a0);
+    color: white;
+    border: 2px solid var(--fun-yellow);
+}
+
+.btn-edit-fun:hover {
+    background: linear-gradient(135deg, #06d6a0, var(--fun-green));
+    transform: translateY(-2px);
+}
+
+.btn-review-fun {
+    background: linear-gradient(135deg, var(--fun-yellow), #FFC107);
+    color: var(--fun-purple);
+    border: 2px solid var(--fun-pink);
+}
+
+.btn-review-fun:hover {
+    background: linear-gradient(135deg, #FFC107, var(--fun-yellow));
+    transform: translateY(-2px);
+}
+
+/* Пустая коллекция */
+.empty-collection-fun {
+    background: rgba(110, 203, 245, 0.1);
+    border-radius: 20px;
+    padding: 3rem;
+    text-align: center;
+    border: 3px dashed var(--fun-blue);
+}
+
+.empty-content-fun {
+    margin-bottom: 2rem;
+}
+
+.empty-emoji {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+}
+
+.empty-collection-fun h4 {
+    color: var(--fun-purple);
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.empty-collection-fun p {
+    color: var(--fun-blue);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.empty-hint-fun {
+    color: var(--fun-pink) !important;
+    font-style: italic;
+    font-weight: 600;
+}
+
+.btn-fun-explore {
+    display: inline-block;
+    background: linear-gradient(135deg, var(--fun-purple), #A56CC1);
+    color: white;
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 1rem;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-fun-explore:hover {
+    background: linear-gradient(135deg, #A56CC1, var(--fun-purple));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(168, 130, 221, 0.3);
+}
+
+.empty-suggestions-fun {
+    background: white;
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 2px solid var(--fun-yellow);
+}
+
+.empty-suggestions-fun h5 {
+    color: var(--fun-purple);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.suggestions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.suggestion-item {
+    color: var(--fun-blue);
+    padding: 0.5rem;
+    border-radius: 8px;
+    background: rgba(110, 203, 245, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s;
+}
+
+.suggestion-item:hover {
+    background: rgba(110, 203, 245, 0.2);
+    transform: translateX(5px);
+}
+
+/* Цели на будущее */
+.future-goals {
+    background: linear-gradient(135deg, var(--fun-purple), #A56CC1);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 3px solid white;
+    color: white;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.goals-header-fun {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.goals-header-fun h3 {
+    color: white;
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.goals-header-fun p {
+    opacity: 0.9;
+    font-size: 1.1rem;
+}
+
+.goals-content-fun {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.goal-form-fun {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.form-group-fun {
+    margin-bottom: 1.5rem;
+}
+
+.form-group-fun label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--fun-yellow);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.input-group-fun {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid var(--fun-yellow);
+}
+
+.input-emoji {
+    padding: 0 1rem;
+    font-size: 1.2rem;
+    color: var(--fun-purple);
+}
+
+.input-group-fun input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: none;
+    background: white;
+    color: var(--fun-purple);
+    font-weight: 600;
+    font-size: 1.1rem;
+    outline: none;
+}
+
+.input-label-right {
+    padding: 0 1rem;
+    color: var(--fun-purple);
+    font-weight: 600;
+}
+
+.btn-set-goals-fun {
+    background: linear-gradient(135deg, var(--fun-yellow), #FFC107);
+    color: var(--fun-purple);
+    border: none;
+    padding: 1rem 2rem;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.btn-set-goals-fun:hover {
+    background: linear-gradient(135deg, #FFC107, var(--fun-yellow));
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(255, 255, 255, 0.2);
+}
+
+.motivation-fun {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.motivation-card-fun {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 1.5rem;
+    border-radius: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.motivation-emoji {
+    font-size: 3rem;
+}
+
+.motivation-content-fun h4 {
+    color: var(--fun-yellow);
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.motivation-content-fun p {
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+}
+
+.motivation-stats-fun {
+    color: var(--fun-yellow);
+    font-weight: 600;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px dashed rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Полезные советы */
+.reading-tips {
+    background: linear-gradient(135deg, var(--fun-green), #06d6a0);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 3px solid white;
+    color: white;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.tips-content-fun {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.tips-emoji {
+    font-size: 3rem;
+}
+
+.tips-text-fun {
+    flex: 1;
+    text-align: center;
+    min-width: 300px;
+}
+
+.tips-text-fun h3 {
+    color: white;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.tips-text-fun p {
+    margin-bottom: 1.5rem;
+    opacity: 0.9;
+    line-height: 1.6;
+}
+
+.tips-list-fun {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.tip-item {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Адаптивность */
+@media (max-width: 1024px) {
+    .profile-fun-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .user-details-fun {
+        min-width: auto;
+    }
+    
+    .fun-books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .profile-fun-container {
+        padding: 1rem;
+    }
+    
+    .fun-profile-banner {
+        padding: 1.5rem;
+    }
+    
+    .banner-text-fun h1 {
+        font-size: 1.8rem;
+    }
+    
+    .avatar-fun {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .username-fun {
+        font-size: 1.8rem;
+    }
+    
+    .fun-stats-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .goals-content-fun {
+        grid-template-columns: 1fr;
+    }
+    
+    .fun-books-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .book-cover-fun {
+        height: 180px;
+    }
+    
+    .tips-content-fun {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .fun-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .stat-card-fun {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .book-actions-fun {
+        flex-direction: column;
+    }
+    
+    .tips-list-fun {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Анимация статистики
+    animateStats();
+    
+    // Инициализация графика прогресса
+    initProgressChart();
+    
+    // Эффекты для карточек книг
+    initBookCardEffects();
+    
+    // Показать приветствие
+    showWelcomeMessage();
+});
+
+function animateStats() {
+    const statCards = document.querySelectorAll('.stat-card-fun');
+    statCards.forEach((card, index) => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(20px)';
+        
+        setTimeout(() => {
+            card.style.transition = 'all 0.6s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, index * 200);
+    });
+}
+
+function initProgressChart() {
+    // Получаем данные из скрытого элемента
+    const statsData = document.getElementById('stats-data');
+    if (!statsData) return;
+    
+    const total = parseInt(statsData.dataset.total) || 0;
+    const read = parseInt(statsData.dataset.read) || 0;
+    const reading = parseInt(statsData.dataset.reading) || 0;
+    const planned = parseInt(statsData.dataset.planned) || 0;
+    
+    // Вычисляем проценты
+    const totalBooks = read + reading + planned || 1;
+    const readPercent = Math.round((read / totalBooks) * 100);
+    const readingPercent = Math.round((reading / totalBooks) * 100);
+    const plannedPercent = Math.round((planned / totalBooks) * 100);
+    
+    // Анимируем бары
+    setTimeout(() => {
+        const readBar = document.getElementById('chart-read');
+        const readingBar = document.getElementById('chart-reading');
+        const plannedBar = document.getElementById('chart-planned');
+        
+        if (readBar) {
+            readBar.style.width = `${readPercent}%`;
+            readBar.innerHTML += `<span class="bar-percentage">${readPercent}%</span>`;
+        }
+        
+        if (readingBar) {
+            readingBar.style.width = `${readingPercent}%`;
+            readingBar.innerHTML += `<span class="bar-percentage">${readingPercent}%</span>`;
+        }
+        
+        if (plannedBar) {
+            plannedBar.style.width = `${plannedPercent}%`;
+            plannedBar.innerHTML += `<span class="bar-percentage">${plannedPercent}%</span>`;
+        }
+    }, 500);
+}
+
+function initBookCardEffects() {
+    const bookCards = document.querySelectorAll('.book-card-fun');
+    
+    bookCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            // Добавляем эффект частиц
+            createParticleEffect(this);
+        });
+    });
+}
+
+function createParticleEffect(element) {
+    const rect = element.getBoundingClientRect();
+    
+    for (let i = 0; i < 3; i++) {
+        setTimeout(() => {
+            const particle = document.createElement('div');
+            particle.innerHTML = '✨';
+            particle.style.position = 'absolute';
+            particle.style.left = Math.random() * rect.width + 'px';
+            particle.style.top = Math.random() * rect.height + 'px';
+            particle.style.fontSize = '1rem';
+            particle.style.zIndex = '1000';
+            particle.style.animation = 'particleFly 1s forwards';
+            particle.style.pointerEvents = 'none';
+            
+            element.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 1000);
+        }, i * 100);
+    }
+}
+
+function showWelcomeMessage() {
+    setTimeout(() => {
+        console.log('%c👤 Добро пожаловать в ваш профиль! 📚', 
+            'font-size: 14px; background: linear-gradient(45deg, #FF9FDF, #6ECBF5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: bold;');
+    }, 1000);
+}
+
+function setReadingGoals() {
+    const readingGoal = document.getElementById('reading_goal').value;
+    const readingTime = document.getElementById('reading_time').value;
+    
+    if (readingGoal && readingTime) {
+        // Создаем эффект
+        createConfettiEffect();
+        
+        // Показываем сообщение
+        alert(`🎯 Цели установлены!\n\n📚 Книг: ${readingGoal}\n⏰ Время: ${readingTime} минут в день\n\n✨ Удачи в чтении!`);
+        
+        console.log(`🎯 Цели чтения: ${readingGoal} книг, ${readingTime} минут в день`);
+    } else {
+        alert('Пожалуйста, заполните все поля');
+    }
+}
+
+function createConfettiEffect() {
+    for (let i = 0; i < 15; i++) {
+        setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.innerHTML = '✨';
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-50px';
+            confetti.style.fontSize = Math.random() * 20 + 15 + 'px';
+            confetti.style.zIndex = '10000';
+            confetti.style.animation = `confettiFall ${Math.random() * 2 + 1}s forwards`;
+            confetti.style.pointerEvents = 'none';
+            
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 3000);
+        }, i * 100);
+    }
+}
+
+// Добавляем стили для анимаций
+if (!document.querySelector('style[data-animations]')) {
+    const style = document.createElement('style');
+    style.setAttribute('data-animations', 'true');
+    style.textContent = `
+        @keyframes particleFly {
+            0% { transform: scale(0) rotate(0deg); opacity: 0; }
+            50% { transform: scale(1) rotate(180deg); opacity: 1; }
+            100% { transform: scale(0) rotate(360deg); opacity: 0; }
+        }
+        
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+        
+        .bar-percentage {
+            margin-left: auto;
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+    `;
+    document.head.appendChild(style);
+}
+
+// Отслеживаем время на странице
+let timeOnProfile = 0;
+setInterval(() => {
+    timeOnProfile += 1;
+    
+    // Показываем советы каждые 30 секунд
+    if (timeOnProfile % 30 === 0) {
+        showRandomTip();
+    }
+}, 1000);
+
+function showRandomTip() {
+    const tips = [
+        "💡 Совет: Читайте по 20 минут каждый день!",
+        "📚 Идея: Попробуйте новый жанр книг!",
+        "✨ Напоминание: Делитесь впечатлениями о книгах!",
+        "🎯 Совет: Составляйте списки для чтения!"
+    ];
+    
+    const randomTip = tips[Math.floor(Math.random() * tips.length)];
+    console.log('%c' + randomTip, 'font-size: 14px; color: #6ECBF5; font-weight: bold;');
+}
+</script>
+{% endblock %}

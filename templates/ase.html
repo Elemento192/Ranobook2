@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Моя библиотека | Веселое чтение{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Легкие и веселые стили */
+        :root {
+            --primary-pink: #ffb6c1;
+            --primary-blue: #a8d0e6;
+            --primary-green: #d0f4de;
+            --primary-yellow: #fff3b0;
+            --primary-purple: #e6ccff;
+            --primary-lavender: #e0bbff;
+            --text-dark: #5a5560;
+            --text-light: #9d8ca1;
+            --shadow-light: rgba(0, 0, 0, 0.08);
+        }
+        
+        body {
+            background: linear-gradient(to bottom, #f9f7fe, #f0edff);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, var(--primary-pink) 1px, transparent 1px),
+                radial-gradient(circle at 90% 80%, var(--primary-blue) 1px, transparent 1px),
+                radial-gradient(circle at 30% 70%, var(--primary-green) 1px, transparent 1px);
+            background-size: 60px 60px;
+            z-index: -1;
+            opacity: 0.1;
+            animation: gentleTwinkle 5s infinite alternate;
+        }
+        
+        /* Плавающие эмодзи */
+        .floating-emojis {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .floater {
+            position: absolute;
+            font-size: 1.2rem;
+            opacity: 0.3;
+            animation: floatAround 20s linear infinite;
+        }
+        
+        /* Навигация */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px dashed var(--primary-pink);
+            box-shadow: 0 4px 20px var(--shadow-light);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .navbar::before {
+            content: '📚 ✨ 😊 📖 💫';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: rgba(255, 182, 193, 0.2);
+            animation: slideEmojis 30s linear infinite;
+        }
+        
+        .logo {
+            font-size: 1.8rem !important;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--primary-pink), var(--primary-blue));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding-left: 45px;
+            color: var(--primary-blue);
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover {
+            transform: scale(1.05);
+        }
+        
+        .logo::before {
+            content: '😊';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.8rem;
+            animation: gentleBounce 3s infinite ease-in-out;
+        }
+        
+        .nav-links a {
+            color: var(--text-dark) !important;
+            background: rgba(168, 208, 230, 0.1);
+            border-radius: 25px;
+            padding: 8px 18px;
+            margin: 0 5px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid transparent;
+        }
+        
+        .nav-links a:hover {
+            background: var(--primary-pink);
+            color: white !important;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 182, 193, 0.3);
+            border-color: var(--primary-pink);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--primary-blue);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            transform: scaleX(1);
+        }
+        
+        /* Форма поиска */
+        .search-form {
+            position: relative;
+            background: white;
+            border-radius: 25px;
+            padding: 5px;
+            border: 2px solid var(--primary-blue);
+            box-shadow: 0 3px 15px var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+        
+        .search-form:hover {
+            transform: scale(1.02);
+            border-color: var(--primary-pink);
+            box-shadow: 0 5px 20px rgba(168, 208, 230, 0.3);
+        }
+        
+        .search-form input {
+            background: transparent;
+            border: none;
+            color: var(--text-dark);
+            padding: 10px 15px;
+            width: 200px;
+            font-family: inherit;
+        }
+        
+        .search-form input::placeholder {
+            color: var(--text-light);
+        }
+        
+        .search-form input:focus {
+            outline: none;
+        }
+        
+        .search-form button {
+            background: var(--primary-blue);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .search-form button:hover {
+            background: var(--primary-pink);
+            transform: rotate(15deg) scale(1.1);
+            box-shadow: 0 0 15px rgba(255, 182, 193, 0.5);
+        }
+        
+        /* Основной контент */
+        main.container {
+            background: white;
+            border-radius: 25px;
+            padding: 30px;
+            margin-top: 30px !important;
+            margin-bottom: 30px !important;
+            border: 2px solid var(--primary-pink);
+            box-shadow: 
+                0 10px 30px var(--shadow-light),
+                0 0 0 1px rgba(255, 255, 255, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        main.container::before {
+            content: '✨ 📚 🌟 💫';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            opacity: 0.05;
+        }
+        
+        /* Футер */
+        footer {
+            background: linear-gradient(135deg, var(--primary-blue), #8bc5e3);
+            color: white;
+            padding: 25px 0;
+            border-top: 2px solid var(--primary-pink);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: '😊 Приятного чтения! 📚';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-pink);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 20px;
+            font-weight: bold;
+            border: 2px solid white;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            font-size: 0.9rem;
+        }
+        
+        footer p {
+            margin: 0;
+            font-size: 0.95rem;
+            opacity: 0.95;
+            line-height: 1.6;
+        }
+        
+        /* Веселый баннер */
+        .fun-banner {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue), var(--primary-green));
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            overflow: hidden;
+            animation: gentleGlow 3s infinite alternate;
+        }
+        
+        .fun-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(255, 255, 255, 0.15) 50%, 
+                transparent 70%);
+            animation: gentleShine 3s infinite;
+        }
+        
+        /* Кнопки с веселым дизайном */
+        .btn-fun {
+            background: linear-gradient(135deg, var(--primary-blue), #8bc5e3);
+            color: white !important;
+            border: 2px solid white !important;
+            padding: 12px 30px !important;
+            font-weight: bold;
+            border-radius: 25px !important;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+            box-shadow: 0 4px 15px rgba(168, 208, 230, 0.4) !important;
+        }
+        
+        .btn-fun:hover {
+            transform: translateY(-3px) scale(1.05) !important;
+            box-shadow: 0 8px 25px rgba(168, 208, 230, 0.6) !important;
+            background: linear-gradient(135deg, #8bc5e3, var(--primary-blue)) !important;
+        }
+        
+        /* Анимации */
+        @keyframes floatAround {
+            0% {
+                transform: translateY(-100px) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(100vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes gentleBounce {
+            0%, 100% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.1); }
+        }
+        
+        @keyframes slideEmojis {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes gentleGlow {
+            0% { box-shadow: 0 5px 25px rgba(255, 182, 193, 0.3); }
+            50% { box-shadow: 0 5px 30px rgba(168, 208, 230, 0.4); }
+            100% { box-shadow: 0 5px 25px rgba(208, 244, 222, 0.3); }
+        }
+        
+        @keyframes gentleShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        @keyframes gentleTwinkle {
+            0% { opacity: 0.05; }
+            100% { opacity: 0.15; }
+        }
+        
+        /* Совместимость с различными браузерами */
+        @supports not (background-clip: text) {
+            .logo {
+                color: var(--primary-pink) !important;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1) !important;
+                background: none !important;
+            }
+        }
+        
+        /* Для IE и старых браузеров */
+        @media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+            .logo {
+                color: var(--primary-pink) !important;
+                background: none !important;
+            }
+            
+            .fun-banner,
+            .navbar,
+            footer {
+                background-clip: border-box !important;
+            }
+        }
+        
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            
+            .search-form input {
+                width: 180px;
+            }
+            
+            .logo {
+                font-size: 1.5rem !important;
+                padding-left: 35px;
+            }
+            
+            .logo::before {
+                font-size: 1.5rem;
+            }
+            
+            main.container {
+                padding: 20px;
+                margin: 15px !important;
+            }
+            
+            /* На мобильных упрощаем эффекты */
+            .floating-emojis {
+                display: none;
+            }
+            
+            .navbar::before {
+                display: none;
+            }
+            
+            .fun-banner {
+                padding: 15px;
+            }
+        }
+        
+        /* Оптимизация для пользователей с настройкой "уменьшенное движение" */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+            
+            .floating-emojis {
+                display: none;
+            }
+            
+            .logo::before {
+                animation: none;
+            }
+        }
+        
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+            border-radius: 10px;
+            border: 2px solid white;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-pink));
+        }
+    </style>
+</head>
+<body>
+    <!-- Плавающие эмодзи -->
+    <div class="floating-emojis" id="floatingEmojis"></div>
+    
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">📖 Моя библиотека</a>
+            <div class="nav-links">
+                <a href="/"><span class="nav-icon">🏠</span> Главная</a>
+                <a href="/books"><span class="nav-icon">📚</span> Все книги</a>
+                <a href="/add-book"><span class="nav-icon">➕</span> Добавить книгу</a>
+                <form action="/search" method="get" class="search-form">
+                    <input type="text" name="query" placeholder="Поиск книг...">
+                    <button type="submit"><span class="search-icon">🔍</span></button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <!-- Веселый баннер -->
+        <div class="fun-banner">
+            <h2 style="margin: 0; color: white; font-size: 1.5rem;">
+                <span class="banner-icon">🌟</span> Добро пожаловать! 
+                <span class="banner-icon">📚</span> Читайте с удовольствием! 
+                <span class="banner-icon">✨</span>
+            </h2>
+            <p style="margin: 10px 0 0 0; opacity: 0.95; font-size: 1rem;">
+                Найди свою следующую любимую книгу в нашей библиотеке! 😊📖
+            </p>
+        </div>
+        
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer>
+        <div class="container">
+            <p>
+                <span class="footer-icon">📚</span> © 2025 Моя библиотека. 
+                <span class="footer-icon">✨</span> Все права защищены. 
+                <span class="footer-icon">🌟</span>
+            </p>
+            <p style="font-size: 0.85rem; margin-top: 8px; opacity: 0.9; line-height: 1.5;">
+                Пусть каждая книга приносит радость и новые открытия! 📖💫
+            </p>
+        </div>
+    </footer>
+    
+    <script>
+        // Создание плавающих эмодзи
+        function createFloatingEmojis() {
+            const container = document.getElementById('floatingEmojis');
+            const emojis = ['📚', '✨', '🌟', '📖', '💫', '😊', '🎨', '🌈', '🎉', '🎈'];
+            const count = 25;
+            
+            for (let i = 0; i < count; i++) {
+                const floater = document.createElement('div');
+                floater.classList.add('floater');
+                floater.innerHTML = emojis[Math.floor(Math.random() * emojis.length)];
+                
+                // Случайные свойства
+                const size = Math.random() * 25 + 15;
+                const startX = Math.random() * 100;
+                const duration = Math.random() * 20 + 20;
+                const delay = Math.random() * 15;
+                const opacity = Math.random() * 0.3 + 0.1;
+                
+                floater.style.left = startX + 'vw';
+                floater.style.fontSize = size + 'px';
+                floater.style.animationDuration = duration + 's';
+                floater.style.animationDelay = delay + 's';
+                floater.style.opacity = opacity;
+                
+                container.appendChild(floater);
+            }
+        }
+        
+        // Проверка поддержки background-clip
+        function supportsBackgroundClip() {
+            const element = document.createElement('div');
+            return 'backgroundClip' in element.style || 
+                   'WebkitBackgroundClip' in element.style || 
+                   'MozBackgroundClip' in element.style;
+        }
+        
+        // Адаптация для старых браузеров
+        function adaptForOldBrowsers() {
+            const isIE = /*@cc_on!@*/false || !!document.documentMode;
+            const isOldFirefox = typeof InstallTrigger !== 'undefined';
+            
+            if (isIE || isOldFirefox || !supportsBackgroundClip()) {
+                // Упрощаем логотип для старых браузеров
+                const logo = document.querySelector('.logo');
+                if (logo) {
+                    logo.style.background = 'none';
+                    logo.style.color = '#ffb6c1';
+                    logo.style.webkitTextFillColor = '';
+                }
+            }
+        }
+        
+        // Веселые фразы для баннера
+        const funPhrases = [
+            "🌟 Начните новое чтение! 📚",
+            "✨ Откройте для себя новые книги! 📖",
+            "😊 Чтение - это весело! 💫",
+            "📚 Библиотека полна сюрпризов! 🎉",
+            "💫 Найдите свою следующую любимую книгу! 🌟"
+        ];
+        
+        function updateFunBanner() {
+            const banner = document.querySelector('.fun-banner h2');
+            if (banner) {
+                const randomPhrase = funPhrases[Math.floor(Math.random() * funPhrases.length)];
+                banner.innerHTML = `<span class="banner-icon">📚</span> ${randomPhrase} <span class="banner-icon">✨</span>`;
+            }
+        }
+        
+        // Анимация иконок
+        function animateIcons() {
+            const icons = document.querySelectorAll('.banner-icon, .footer-icon, .nav-icon');
+            icons.forEach(icon => {
+                setInterval(() => {
+                    const randomScale = Math.random() * 0.2 + 0.9;
+                    icon.style.transform = `scale(${randomScale})`;
+                }, Math.random() * 2000 + 1000);
+            });
+        }
+        
+        // Инициализация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            createFloatingEmojis();
+            adaptForOldBrowsers();
+            updateFunBanner();
+            animateIcons();
+            
+            // Меняем фразу каждые 15 секунд
+            setInterval(updateFunBanner, 15000);
+            
+            // Эффект при наведении на элементы
+            const interactiveElements = document.querySelectorAll('.nav-links a, .search-form, .btn-fun');
+            interactiveElements.forEach(element => {
+                element.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-2px) scale(1.02)';
+                });
+                
+                element.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+            
+            // Проверка настройки "уменьшенное движение"
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+            if (prefersReducedMotion.matches) {
+                const animations = document.querySelectorAll('.floater, .logo::before, .fun-banner');
+                animations.forEach(el => {
+                    if (el.style) {
+                        el.style.animation = 'none';
+                    }
+                });
+            }
+            
+            // Добавляем иконки к элементам навигации
+            const navLinks = document.querySelectorAll('.nav-links a');
+            navLinks.forEach(link => {
+                const text = link.textContent;
+                link.innerHTML = `<span class="nav-icon">${getIconForLink(text)}</span> ${text}`;
+            });
+        });
+        
+        // Функция для получения иконок по тексту ссылки
+        function getIconForLink(text) {
+            const icons = {
+                'Главная': '🏠',
+                'Все книги': '📚',
+                'Добавить книгу': '➕',
+                'Профиль': '👤',
+                'Войти': '🔑',
+                'Выйти': '🚪'
+            };
+            
+            for (const [key, icon] of Object.entries(icons)) {
+                if (text.includes(key)) {
+                    return icon;
+                }
+            }
+            return '✨';
+        }
+        
+        // Веселый звук при клике (опционально)
+        function playFunSound() {
+            // Можно добавить звук, если нужно
+            console.log('😊 Веселое взаимодействие! ✨');
+        }
+        
+        // Добавляем обработчики клика для интерактивных элементов
+        document.addEventListener('click', function(e) {
+            if (e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
+                playFunSound();
+                
+                // Добавляем временный эффект при клике
+                if (e.target.closest('.nav-links a') || e.target.closest('.btn-fun')) {
+                    const element = e.target.closest('a, button');
+                    element.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        element.style.transform = '';
+                    }, 150);
+                }
+            }
+        });
+        
+        // Эффект пульсации для кнопки поиска
+        const searchButton = document.querySelector('.search-form button');
+        if (searchButton) {
+            setInterval(() => {
+                searchButton.style.transform = 'scale(1.05)';
+                setTimeout(() => {
+                    searchButton.style.transform = '';
+                }, 500);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

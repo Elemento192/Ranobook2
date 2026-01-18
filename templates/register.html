@@ -1,0 +1,765 @@
+{% extends "base.html" %}
+
+{% block title %}🌈 Регистрация в Весёлой Библиотеке 📚{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-form-fun">
+        <!-- Весёлые декорации -->
+        <div class="fun-decor-top">
+            <div class="decor-bubble bubble-1">✨</div>
+            <div class="decor-bubble bubble-2">🎨</div>
+            <div class="decor-bubble bubble-3">🌟</div>
+        </div>
+        
+        <h1 class="fun-auth-title">
+            <span class="title-emoji">📖</span>
+            Присоединяйся к нашему книжному веселью!
+            <span class="title-emoji">😄</span>
+        </h1>
+        
+        <p class="fun-auth-subtitle">
+            Создай аккаунт и открой мир увлекательных приключений в книгах! 🚀
+        </p>
+        
+        <div class="fun-highlights">
+            <div class="highlight-item">
+                <div class="highlight-icon">📚</div>
+                <span>Тысячи интересных книг</span>
+            </div>
+            <div class="highlight-item">
+                <div class="highlight-icon">🤝</div>
+                <span>Дружелюбное сообщество</span>
+            </div>
+            <div class="highlight-item">
+                <div class="highlight-icon">🎯</div>
+                <span>Личные рекомендации</span>
+            </div>
+        </div>
+        
+        <form method="post" action="/register" class="fun-form">
+            <div class="form-group-fun">
+                <label for="username">
+                    <span class="label-icon">👤</span> 
+                    <span class="label-text">Как тебя называть?</span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" name="username" required 
+                           placeholder="Придумай крутой никнейм">
+                    <div class="input-feedback">Будет видно другим читателям! 👀</div>
+                </div>
+            </div>
+            
+            <div class="form-group-fun">
+                <label for="email">
+                    <span class="label-icon">📧</span> 
+                    <span class="label-text">Твой email</span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" name="email" required 
+                           placeholder="example@mail.com">
+                    <div class="input-feedback">Не волнуйся, спама не будет! ✅</div>
+                </div>
+            </div>
+            
+            <div class="form-group-fun">
+                <label for="password">
+                    <span class="label-icon">🔑</span> 
+                    <span class="label-text">Секретный пароль</span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" required 
+                           placeholder="Придумай надёжный пароль">
+                    <div class="input-feedback">Держи в секрете, как сокровище! 💎</div>
+                </div>
+            </div>
+            
+            <div class="form-group-fun">
+                <label for="confirm_password">
+                    <span class="label-icon">🔄</span> 
+                    <span class="label-text">Повтори пароль</span>
+                </label>
+                <div class="input-wrapper">
+                    <input type="password" id="confirm_password" name="confirm_password" required 
+                           placeholder="Повтори для уверенности">
+                    <div class="input-feedback">Проверим память! 🧠</div>
+                </div>
+            </div>
+            
+            <div class="form-actions-fun">
+                <button type="submit" class="btn btn-fun-primary">
+                    <span class="btn-emoji">🎉</span>
+                    <span class="btn-text">Стартуем!</span>
+                </button>
+                
+                <div class="form-divider">
+                    <span class="divider-text">или</span>
+                </div>
+                
+                <a href="/login" class="btn btn-fun-secondary">
+                    <span class="btn-emoji">👋</span>
+                    <span class="btn-text">Уже с нами?</span>
+                </a>
+            </div>
+        </form>
+        
+        <div class="welcome-note">
+            <div class="note-emoji">🎁</div>
+            <div class="note-content">
+                <p class="note-title">Сюрприз для новичков!</p>
+                <p class="note-text">После регистрации получишь подборку книг-бестселлеров!</p>
+            </div>
+        </div>
+        
+        <!-- Весёлые декорации снизу -->
+        <div class="fun-decor-bottom">
+            <div class="decor-bubble bubble-4">🌈</div>
+            <div class="decor-bubble bubble-5">🎊</div>
+            <div class="decor-bubble bubble-6">💫</div>
+        </div>
+    </div>
+</div>
+
+<!-- Приглашающий баннер -->
+<div class="invite-banner">
+    <div class="banner-content">
+        <div class="banner-emoji">🤗</div>
+        <div class="banner-message">
+            <h3>Не откладывай чтение на потом!</h3>
+            <p>Присоединяйся к нашему книжному клубу сегодня</p>
+        </div>
+        <div class="banner-emoji">📚</div>
+    </div>
+</div>
+
+<script>
+// Весёлые интерактивные эффекты
+document.addEventListener('DOMContentLoaded', function() {
+    // Анимация при фокусе на полях
+    const inputs = document.querySelectorAll('.fun-form input');
+    inputs.forEach(input => {
+        input.addEventListener('focus', function() {
+            this.parentElement.classList.add('focused');
+            createBubble(this);
+        });
+        
+        input.addEventListener('blur', function() {
+            this.parentElement.classList.remove('focused');
+        });
+        
+        input.addEventListener('input', function() {
+            const feedback = this.parentElement.querySelector('.input-feedback');
+            if (this.value.length > 0) {
+                feedback.style.opacity = '1';
+            } else {
+                feedback.style.opacity = '0.5';
+            }
+        });
+    });
+    
+    // Эффект при нажатии кнопки
+    const submitBtn = document.querySelector('.btn-fun-primary');
+    if (submitBtn) {
+        submitBtn.addEventListener('click', function(e) {
+            if (this.form.checkValidity()) {
+                // Весёлая анимация
+                this.classList.add('clicked');
+                this.querySelector('.btn-text').textContent = 'Поехали!';
+                
+                // Создаём праздничные эффекты
+                createCelebration();
+                
+                // Возвращаем обратно через секунду
+                setTimeout(() => {
+                    this.classList.remove('clicked');
+                    this.querySelector('.btn-text').textContent = 'Стартуем!';
+                }, 1000);
+            }
+        });
+    }
+    
+    // Функция создания пузырьков
+    function createBubble(element) {
+        const bubble = document.createElement('div');
+        bubble.className = 'floating-bubble';
+        bubble.innerHTML = ['✨', '🌟', '💫', '⭐'][Math.floor(Math.random() * 4)];
+        bubble.style.position = 'absolute';
+        bubble.style.left = Math.random() * 100 + '%';
+        bubble.style.top = '0';
+        bubble.style.fontSize = Math.random() * 16 + 12 + 'px';
+        bubble.style.opacity = Math.random() * 0.5 + 0.3;
+        bubble.style.animation = `bubbleFloat ${Math.random() * 1 + 1}s ease-out forwards`;
+        bubble.style.pointerEvents = 'none';
+        bubble.style.zIndex = '10';
+        
+        element.parentElement.appendChild(bubble);
+        
+        setTimeout(() => bubble.remove(), 1500);
+    }
+    
+    // Функция создания праздничных эффектов
+    function createCelebration() {
+        const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#feca57'];
+        
+        for (let i = 0; i < 20; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'celebration-confetti';
+                confetti.innerHTML = ['🎉', '🎊', '✨', '🥳', '🎈'][Math.floor(Math.random() * 5)];
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = Math.random() * 24 + 16 + 'px';
+                confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.zIndex = '10000';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.animation = `confettiFall ${Math.random() * 1 + 1}s ease-in forwards`;
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 1500);
+            }, i * 50);
+        }
+    }
+    
+    // Плавающие декорации
+    const decorBubbles = document.querySelectorAll('.decor-bubble');
+    decorBubbles.forEach((bubble, index) => {
+        bubble.style.animationDelay = (index * 0.3) + 's';
+    });
+});
+
+// Добавляем CSS анимации
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes bubbleFloat {
+        0% { 
+            transform: translateY(0) rotate(0deg) scale(0.5); 
+            opacity: 0; 
+        }
+        10% { 
+            opacity: 1; 
+        }
+        90% { 
+            opacity: 1; 
+        }
+        100% { 
+            transform: translateY(-100px) rotate(180deg) scale(1); 
+            opacity: 0; 
+        }
+    }
+    
+    @keyframes confettiFall {
+        0% { 
+            transform: translateY(0) rotate(0deg); 
+            opacity: 0; 
+        }
+        10% { 
+            opacity: 1; 
+        }
+        100% { 
+            transform: translateY(100vh) rotate(360deg); 
+            opacity: 0; 
+        }
+    }
+    
+    @keyframes float {
+        0%, 100% { 
+            transform: translateY(0) rotate(0deg); 
+        }
+        50% { 
+            transform: translateY(-20px) rotate(5deg); 
+        }
+    }
+    
+    @keyframes wiggle {
+        0%, 100% { 
+            transform: rotate(0deg); 
+        }
+        25% { 
+            transform: rotate(-2deg); 
+        }
+        75% { 
+            transform: rotate(2deg); 
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>
+
+<style>
+/* Весёлая регистрационная страница */
+:root {
+    --fun-pink: #ff6b9d;
+    --fun-blue: #45b7d1;
+    --fun-yellow: #feca57;
+    --fun-green: #96ceb4;
+    --fun-purple: #a29bfe;
+    --light-bg: #f9f7ff;
+}
+
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 180px);
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Весёлый фон с пузырьками */
+.auth-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 107, 157, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(69, 183, 209, 0.1) 0%, transparent 20%),
+        radial-gradient(circle at 50% 50%, rgba(254, 202, 87, 0.05) 0%, transparent 30%);
+}
+
+.auth-form-fun {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 24px;
+    box-shadow: 
+        0 15px 35px rgba(0, 0, 0, 0.1),
+        0 5px 15px rgba(0, 0, 0, 0.07),
+        inset 0 0 0 2px white;
+    width: 100%;
+    max-width: 480px;
+    position: relative;
+    z-index: 1;
+    border: 3px solid var(--fun-yellow);
+}
+
+/* Плавающие декорации */
+.fun-decor-top,
+.fun-decor-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin: -2.5rem -2.5rem 1.5rem -2.5rem;
+    padding: 1rem 2.5rem;
+}
+
+.fun-decor-bottom {
+    margin: 1.5rem -2.5rem -2.5rem -2.5rem;
+    padding-bottom: 1rem;
+}
+
+.decor-bubble {
+    font-size: 2rem;
+    animation: float 3s infinite ease-in-out;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}
+
+.bubble-1 { color: var(--fun-pink); }
+.bubble-2 { color: var(--fun-blue); animation-delay: 0.2s; }
+.bubble-3 { color: var(--fun-yellow); animation-delay: 0.4s; }
+.bubble-4 { color: var(--fun-green); animation-delay: 0.1s; }
+.bubble-5 { color: var(--fun-purple); animation-delay: 0.3s; }
+.bubble-6 { color: var(--fun-pink); animation-delay: 0.5s; }
+
+/* Заголовок */
+.fun-auth-title {
+    color: #333;
+    text-align: center;
+    margin-bottom: 0.8rem;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    line-height: 1.3;
+}
+
+.title-emoji {
+    font-size: 2.2rem;
+    animation: wiggle 2s infinite;
+}
+
+.fun-auth-subtitle {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2rem;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Преимущества */
+.fun-highlights {
+    display: flex;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.highlight-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.6rem;
+    text-align: center;
+    padding: 1rem;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #f8f9ff, #f0f4ff);
+    border: 2px solid transparent;
+    border-image: linear-gradient(135deg, var(--fun-blue), var(--fun-purple)) 1;
+    min-width: 110px;
+    transition: transform 0.3s ease;
+}
+
+.highlight-item:hover {
+    transform: translateY(-5px);
+}
+
+.highlight-icon {
+    font-size: 1.8rem;
+    transition: transform 0.3s ease;
+}
+
+.highlight-item:hover .highlight-icon {
+    transform: scale(1.2);
+}
+
+.highlight-item span {
+    font-size: 0.8rem;
+    color: #555;
+    font-weight: 500;
+}
+
+/* Форма */
+.fun-form {
+    margin-top: 2rem;
+}
+
+.form-group-fun {
+    margin-bottom: 1.8rem;
+}
+
+.form-group-fun label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.6rem;
+    font-weight: 600;
+    color: #444;
+    font-size: 0.95rem;
+}
+
+.label-icon {
+    font-size: 1.2rem;
+}
+
+.input-wrapper {
+    position: relative;
+}
+
+.input-wrapper input {
+    width: 100%;
+    padding: 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: #fafafa;
+    transition: all 0.3s ease;
+    color: #333;
+    font-family: inherit;
+}
+
+.input-wrapper input:focus {
+    outline: none;
+    border-color: var(--fun-blue);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(69, 183, 209, 0.1);
+}
+
+.input-wrapper.focused input {
+    border-color: var(--fun-blue);
+    box-shadow: 0 0 0 3px rgba(69, 183, 209, 0.1);
+}
+
+.input-feedback {
+    font-size: 0.8rem;
+    color: var(--fun-blue);
+    margin-top: 0.4rem;
+    padding-left: 0.5rem;
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+/* Кнопки */
+.form-actions-fun {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 2rem;
+}
+
+.btn {
+    padding: 1rem 2rem;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    border: none;
+    text-decoration: none;
+    width: 100%;
+}
+
+.btn-fun-primary {
+    background: linear-gradient(135deg, var(--fun-blue), var(--fun-purple));
+    color: white;
+    box-shadow: 0 4px 15px rgba(69, 183, 209, 0.3);
+}
+
+.btn-fun-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(69, 183, 209, 0.4);
+}
+
+.btn-fun-primary:active {
+    transform: translateY(-1px);
+}
+
+.btn-fun-primary.clicked {
+    animation: buttonPop 0.5s ease;
+}
+
+@keyframes buttonPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(0.95); }
+    100% { transform: scale(1); }
+}
+
+.btn-fun-secondary {
+    background: white;
+    color: var(--fun-blue);
+    border: 2px solid var(--fun-blue);
+}
+
+.btn-fun-secondary:hover {
+    background: var(--fun-blue);
+    color: white;
+    transform: translateY(-3px);
+}
+
+.form-divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 0.5rem 0;
+}
+
+.form-divider::before,
+.form-divider::after {
+    content: '';
+    flex: 1;
+    border-bottom: 2px dotted #e0e0e0;
+}
+
+.divider-text {
+    padding: 0 1rem;
+    color: #888;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Приветственная заметка */
+.welcome-note {
+    background: linear-gradient(135deg, #fff9e6, #fff);
+    border-radius: 16px;
+    padding: 1.2rem;
+    margin-top: 2rem;
+    border: 2px dashed var(--fun-yellow);
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    animation: notePulse 2s infinite alternate;
+}
+
+@keyframes notePulse {
+    0% { transform: scale(1); }
+    100% { transform: scale(1.02); }
+}
+
+.note-emoji {
+    font-size: 2.5rem;
+    min-width: 50px;
+    text-align: center;
+    animation: float 3s infinite ease-in-out;
+}
+
+.note-content {
+    flex: 1;
+}
+
+.note-title {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    font-size: 1rem;
+}
+
+.note-text {
+    color: #666;
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* Приглашающий баннер */
+.invite-banner {
+    background: linear-gradient(90deg, var(--fun-pink), var(--fun-yellow));
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    color: white;
+    margin-top: 2rem;
+    box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2);
+    animation: bannerGlow 3s infinite alternate;
+}
+
+@keyframes bannerGlow {
+    0% { box-shadow: 0 8px 25px rgba(255, 107, 157, 0.2); }
+    100% { box-shadow: 0 8px 25px rgba(254, 202, 87, 0.4); }
+}
+
+.banner-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.banner-emoji {
+    font-size: 2.5rem;
+    animation: wiggle 2s infinite;
+}
+
+.banner-message h3 {
+    color: white;
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.banner-message p {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 0.95rem;
+    max-width: 400px;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .auth-container {
+        padding: 1rem;
+    }
+    
+    .auth-form-fun {
+        padding: 2rem 1.5rem;
+    }
+    
+    .fun-auth-title {
+        font-size: 1.5rem;
+    }
+    
+    .title-emoji {
+        font-size: 1.8rem;
+    }
+    
+    .fun-highlights {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .highlight-item {
+        width: 100%;
+        max-width: 220px;
+    }
+    
+    .fun-decor-top,
+    .fun-decor-bottom {
+        margin: -2rem -1.5rem 1rem -1.5rem;
+        padding: 0.5rem 1.5rem;
+    }
+    
+    .fun-decor-bottom {
+        margin: 1rem -1.5rem -2rem -1.5rem;
+    }
+    
+    .decor-bubble {
+        font-size: 1.5rem;
+    }
+    
+    .banner-content {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .banner-emoji {
+        font-size: 2rem;
+    }
+    
+    .invite-banner {
+        margin: 1rem;
+        padding: 1.2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .auth-form-fun {
+        padding: 1.5rem 1rem;
+        border-radius: 20px;
+    }
+    
+    .fun-auth-title {
+        font-size: 1.3rem;
+        gap: 0.5rem;
+    }
+    
+    .title-emoji {
+        font-size: 1.5rem;
+    }
+    
+    .input-wrapper input {
+        padding: 0.9rem;
+    }
+    
+    .btn {
+        padding: 0.9rem 1.2rem;
+        font-size: 0.95rem;
+    }
+    
+    .welcome-note {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+    
+    .note-emoji {
+        font-size: 2rem;
+    }
+    
+    .banner-message h3 {
+        font-size: 1.1rem;
+    }
+}
+</style>
+{% endblock %}
